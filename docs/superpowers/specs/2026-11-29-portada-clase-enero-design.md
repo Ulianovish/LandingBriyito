@@ -134,7 +134,8 @@ sin menú de navegación.
 - Subtitular: "En esta clase gratuita te explico, paso a paso y sin jerga, cómo funciona un
   negocio de membresías: qué se vende, quién produce el producto y qué tendrías que hacer tú.
   Sin crear un producto propio."
-- El formulario, visible aquí mismo.
+- El botón que baja al formulario. (Cambio pedido por Briyito el 29-11: el formulario
+  tapaba su foto, así que vive una sola vez, en el cierre.)
 - Contador regresivo.
 - Foto de Briyito a la derecha, fundida con el fondo ciruela.
 - Bajo el formulario: `100% gratis · Online · El enlace te llega por WhatsApp`.
