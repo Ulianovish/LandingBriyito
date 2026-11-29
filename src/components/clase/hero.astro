@@ -1,11 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import foto from '~/assets/briyito-ventana.webp';
-import RegistrationForm from '~/components/registration-form.astro';
 import { siteConfig } from '~/config/site.config';
 import Countdown from './countdown.astro';
 
-const { clase, links } = siteConfig;
+const { clase } = siteConfig;
 ---
 
 <section class="hero">
@@ -18,7 +17,7 @@ const { clase, links } = siteConfig;
       <h1 class="hero-titular">{clase.hero.titular}</h1>
       <p class="hero-subtitular">{clase.hero.subtitular}</p>
 
-      <div class="hero-contador-movil">
+      <div class="hero-contador">
         <Countdown
           fecha={clase.fecha}
           titulo={clase.ui.contadorTitulo}
@@ -26,44 +25,11 @@ const { clase, links } = siteConfig;
         />
       </div>
 
-      <!-- En el celular el formulario completo no cabe sin bajar, así que arriba va
-           el botón y el formulario queda justo debajo. -->
-      <a class="hero-cta-movil" href="#formulario">{clase.ui.ctaPrincipal}</a>
+      <a class="hero-cta" href="#formulario">{clase.ui.ctaPrincipal}</a>
 
       <ul class="hero-confianza">
         {clase.hero.confianza.map((item) => <li>{item}</li>)}
       </ul>
-    </div>
-
-    <div class="hero-caja" id="formulario">
-      <div class="hero-contador-escritorio">
-        <Countdown
-          fecha={clase.fecha}
-          titulo={clase.ui.contadorTitulo}
-          textoVencido={clase.ui.contadorVencido}
-        />
-      </div>
-
-      <div class="hero-formulario">
-        <p class="hero-formulario-titulo">{clase.ui.formTitulo}</p>
-        <p class="hero-formulario-intro">{clase.ui.formIntro}</p>
-
-        <RegistrationForm
-          webhook={links.claseWebhook}
-          whatsappUrl={links.claseWhatsapp}
-          origen="clase-vip"
-          contentName="Clase Sociedad VIP - Portada"
-          idPrefix="hero"
-          variant="dorado"
-          labels={clase.ui.formLabels}
-          placeholders={clase.ui.placeholders}
-          errorMessage={clase.ui.errorMessage}
-          consentimiento={clase.ui.consentimiento}
-          privacidadTexto={clase.legal.privacidadTexto}
-          exito={clase.ui.exito}
-          askWhatsapp
-        />
-      </div>
     </div>
   </div>
 </section>
@@ -91,8 +57,8 @@ const { clase, links } = siteConfig;
     z-index: 1;
     background: linear-gradient(
         180deg,
-        rgba(20, 15, 28, 0.6) 0%,
-        rgba(20, 15, 28, 0.93) 48%,
+        rgba(20, 15, 28, 0.5) 0%,
+        rgba(20, 15, 28, 0.92) 46%,
         #140f1c 100%
       ),
       radial-gradient(ellipse at top right, rgba(229, 180, 95, 0.2), transparent 60%);
@@ -103,8 +69,10 @@ const { clase, links } = siteConfig;
     z-index: 2;
     margin: 0 auto;
     max-width: 1140px;
-    display: grid;
-    gap: 2rem;
+  }
+
+  .hero-texto {
+    max-width: 34rem;
   }
 
   .hero-etiqueta {
@@ -126,39 +94,39 @@ const { clase, links } = siteConfig;
     font-weight: 800;
     letter-spacing: -0.5px;
     color: #f5f0f7;
+    text-shadow: 0 2px 20px rgba(20, 15, 28, 0.6);
   }
 
   .hero-subtitular {
     color: #c9bed4;
     font-size: 0.92rem;
     line-height: 1.55;
-    max-width: 34rem;
   }
 
-  .hero-contador-movil {
-    margin-top: 1.1rem;
+  .hero-contador {
+    margin-top: 1.25rem;
+    max-width: 24rem;
   }
 
-  .hero-contador-escritorio {
-    display: none;
-  }
-
-  .hero-cta-movil {
+  .hero-cta {
     display: block;
-    margin-top: 0.9rem;
+    margin-top: 1rem;
+    max-width: 24rem;
     border-radius: 999px;
     background-image: linear-gradient(to right, #e5b45f, #d98ba6);
     color: #140f1c;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     letter-spacing: 0.6px;
     text-align: center;
-    padding: 1rem 1.25rem;
-    box-shadow: 0 12px 30px rgba(229, 180, 95, 0.25);
+    padding: 1.05rem 1.25rem;
+    box-shadow: 0 12px 34px rgba(229, 180, 95, 0.3);
+    transition: transform 150ms ease;
   }
 
-  .hero-cta-movil:hover {
+  .hero-cta:hover {
     color: #140f1c;
+    transform: scale(1.02);
   }
 
   .hero-confianza {
@@ -182,65 +150,32 @@ const { clase, links } = siteConfig;
     left: 0;
   }
 
-  .hero-caja {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    scroll-margin-top: 4.5rem;
-  }
-
-  .hero-formulario {
-    border: 1px solid rgba(229, 180, 95, 0.3);
-    border-radius: 1rem;
-    background: rgba(26, 19, 36, 0.92);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow:
-      0 0 0 1px rgba(229, 180, 95, 0.08),
-      0 20px 50px rgba(0, 0, 0, 0.5);
-    padding: 1.4rem;
-  }
-
-  .hero-formulario-titulo {
-    color: #f5f0f7;
-    font-weight: 800;
-    font-size: 1.15rem;
-  }
-
-  .hero-formulario-intro {
-    color: #9c90ac;
-    font-size: 0.82rem;
-    line-height: 1.45;
-    margin: 0.25rem 0 1.1rem;
-  }
-
   @media (min-width: 900px) {
     .hero {
-      padding: 3.5rem 2rem 4rem;
+      padding: 5rem 2rem 5.5rem;
     }
 
     .hero-foto {
       left: auto;
       right: 0;
-      width: 52%;
-      object-position: center 15%;
+      width: 58%;
+      object-position: center 12%;
     }
 
     .hero-velo {
       background: linear-gradient(
           90deg,
-          #140f1c 42%,
-          rgba(20, 15, 28, 0.75) 62%,
-          rgba(20, 15, 28, 0.35) 100%
+          #140f1c 34%,
+          rgba(20, 15, 28, 0.82) 48%,
+          rgba(20, 15, 28, 0.15) 72%,
+          rgba(20, 15, 28, 0) 100%
         ),
-        linear-gradient(180deg, transparent 60%, #140f1c 100%),
-        radial-gradient(ellipse at top right, rgba(229, 180, 95, 0.22), transparent 60%);
+        linear-gradient(180deg, transparent 65%, #140f1c 100%),
+        radial-gradient(ellipse at top right, rgba(229, 180, 95, 0.18), transparent 60%);
     }
 
-    .hero-contenido {
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      gap: 3rem;
+    .hero-texto {
+      max-width: 32rem;
     }
 
     .hero-titular {
@@ -250,15 +185,6 @@ const { clase, links } = siteConfig;
 
     .hero-subtitular {
       font-size: 1rem;
-    }
-
-    .hero-contador-movil,
-    .hero-cta-movil {
-      display: none;
-    }
-
-    .hero-contador-escritorio {
-      display: block;
     }
 
     .hero-confianza {
