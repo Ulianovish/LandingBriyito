@@ -22,6 +22,8 @@ export interface SiteConfig {
         registerWebhook: string;
         circleWhatsapp: string;
         circleWebhook: string;
+        claseWhatsapp: string;
+        claseWebhook: string;
     };
     classes: Array<{
         number: number;
@@ -121,6 +123,97 @@ export interface SiteConfig {
             landingLink: string;
             heroCta: string;
             backLink: string;
+        };
+    };
+
+    clase: {
+        fecha: string;
+        seo: {
+            title: string;
+            description: string;
+        };
+        hero: {
+            etiqueta: string;
+            titular: string;
+            subtitular: string;
+            confianza: string[];
+        };
+        problema: {
+            titular: string;
+            puntos: string[];
+        };
+        modelo: {
+            titular: string;
+            parrafos: string[];
+            aviso: string;
+        };
+        contenido: {
+            titular: string;
+            tarjetas: Array<{
+                titulo: string;
+                descripcion: string;
+            }>;
+        };
+        quienSoy: {
+            titular: string;
+            parrafos: string[];
+        };
+        paraQuien: {
+            titular: string;
+            siTitulo: string;
+            si: string[];
+            noTitulo: string;
+            no: string[];
+        };
+        comoSigue: {
+            titular: string;
+            pasos: Array<{
+                titulo: string;
+                descripcion: string;
+            }>;
+            nota: string;
+        };
+        faq: {
+            titular: string;
+            items: Array<{
+                pregunta: string;
+                respuesta: string;
+            }>;
+        };
+        cierre: {
+            titular: string;
+            subtitular: string;
+        };
+        legal: {
+            avisos: string[];
+            privacidadTexto: string;
+        };
+        ui: {
+            ctaPrincipal: string;
+            ctaBarra: string;
+            barraFecha: string;
+            formTitulo: string;
+            formIntro: string;
+            formLabels: {
+                name: string;
+                email: string;
+                whatsapp: string;
+                submit: string;
+            };
+            placeholders: {
+                name: string;
+                email: string;
+                whatsapp: string;
+            };
+            consentimiento: string;
+            errorMessage: string;
+            exito: {
+                titulo: string;
+                descripcion: string;
+                boton: string;
+            };
+            contadorTitulo: string;
+            contadorVencido: string;
         };
     };
 }
