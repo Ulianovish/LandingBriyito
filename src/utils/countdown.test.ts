@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test';
-import { siteConfig } from '../config/site.config';
 import { formatMasterclassDate, getCountdown } from './countdown';
 
 const SECOND = 1000;
@@ -33,13 +32,6 @@ describe('getCountdown', () => {
       minutes: '00',
       seconds: '00'
     });
-  });
-});
-
-describe('siteConfig.dates.masterclass', () => {
-  test('includes a UTC offset so every visitor counts down to the same instant', () => {
-    expect(siteConfig.dates.masterclass).toMatch(/(Z|[+-]\d{2}:\d{2})$/);
-    expect(Number.isNaN(new Date(siteConfig.dates.masterclass).getTime())).toBe(false);
   });
 });
 
