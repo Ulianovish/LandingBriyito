@@ -1,4 +1,18 @@
 /* TODO: consider creating <Button> and <GradientText> components */
+html[data-theme='vip'] body {
+  background-color: #140f1c;
+  background-image:
+    radial-gradient(ellipse at top right, rgba(229, 180, 95, 0.18), transparent 55%),
+    radial-gradient(ellipse at bottom left, rgba(217, 139, 166, 0.14), transparent 55%),
+    radial-gradient(ellipse at center, rgba(36, 26, 48, 0.9), transparent 70%);
+  background-attachment: fixed;
+  color: #f5f0f7;
+}
+
+html[data-theme='vip'] .gradient-text {
+  background-image: linear-gradient(135deg, #e5b45f, #d98ba6);
+}
+
 html[data-theme='light'] body {
   background-color: #fefaf7;
   background-image:

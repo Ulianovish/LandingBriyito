@@ -69,3 +69,26 @@ describe('formatMasterclassDate', () => {
     );
   });
 });
+
+describe('la clase de enero', () => {
+  test('una clase que ya pasó no deja números en el contador', () => {
+    const clase = new Date('2027-01-11T20:00:00-05:00');
+    const alDiaSiguiente = new Date('2027-01-12T09:00:00-05:00');
+
+    const restante = getCountdown(clase, alDiaSiguiente);
+
+    expect(restante.remainingMs).toBe(0);
+    expect([restante.days, restante.hours, restante.minutes, restante.seconds]).toEqual([
+      '00',
+      '00',
+      '00',
+      '00'
+    ]);
+  });
+
+  test('la fecha escrita de la clase sale en hora de Colombia', () => {
+    expect(formatMasterclassDate(new Date('2027-01-11T20:00:00-05:00'))).toBe(
+      'Lunes 11 de enero · 8:00 p.m. (hora de Colombia)'
+    );
+  });
+});

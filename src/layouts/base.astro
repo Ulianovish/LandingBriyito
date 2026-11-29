@@ -8,15 +8,16 @@ interface Props {
   title: string;
   description: string;
   ogTitle?: string;
+  theme?: 'light' | 'vip';
 }
 
-const { title, description, ogTitle = title } = Astro.props;
+const { title, description, ogTitle = title, theme = 'light' } = Astro.props;
 const { generator, site } = Astro;
 const canonical = new URL(Astro.url.pathname, site);
 ---
 
 <!doctype html>
-<html lang="es" class="h-full motion-safe:scroll-smooth" data-theme="light">
+<html lang="es" class="h-full motion-safe:scroll-smooth" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -38,8 +39,8 @@ const canonical = new URL(Astro.url.pathname, site);
     <MetaPixel pixelId={siteConfig.analytics.metaPixelId} />
 
     <!-- initialize theme -->
-    <script is:inline>
-      document.documentElement.dataset.theme = 'light';
+    <script is:inline define:vars={{ theme }}>
+      document.documentElement.dataset.theme = theme;
     </script>
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
   </head>
@@ -47,21 +48,22 @@ const canonical = new URL(Astro.url.pathname, site);
     class="h-full overflow-x-hidden bg-default text-default text-base selection:bg-secondary selection:text-white"
   >
     <slot />
-  </body><style is:global>
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(40px);
+    <style is:global>
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
 
-    .fade-up {
-      opacity: 0;
-      animation: fadeUp 0.5s ease forwards;
-    }
-  </style>
+      .fade-up {
+        opacity: 0;
+        animation: fadeUp 0.5s ease forwards;
+      }
+    </style>
+  </body>
 </html>

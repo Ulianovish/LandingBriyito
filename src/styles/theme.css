@@ -17,3 +17,14 @@
   --color-background-offset: theme("colors.gray.800");
   --color-border: theme("colors.gray.50" / 10%);
 }
+
+[data-theme="vip"] {
+  --color-primary: #e5b45f;
+  --color-secondary: #d98ba6;
+  --color-text: #f5f0f7;
+  --color-text-offset: #c9bed4;
+  --color-background: #140f1c;
+  --color-background-offset: #241a30;
+  --color-border: rgb(229 180 95 / 25%);
+}
+
