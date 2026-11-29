@@ -5,13 +5,19 @@ interface Props {
   fecha: string;
   titulo: string;
   textoVencido: string;
+  textoVencidoCorto?: string;
 }
 
-const { fecha, titulo, textoVencido } = Astro.props;
+const {
+  fecha,
+  titulo,
+  textoVencido,
+  textoVencidoCorto = 'Próxima clase por anunciar'
+} = Astro.props;
 const fechaEscrita = formatMasterclassDate(new Date(fecha));
 ---
 
-<div class="contador" data-contador data-fecha={fecha}>
+<div class="contador" data-contador data-fecha={fecha} data-texto-vencido-corto={textoVencidoCorto}>
   <p class="contador-titulo">{titulo}</p>
 
   <div class="contador-numeros" data-numeros>
@@ -24,7 +30,7 @@ const fechaEscrita = formatMasterclassDate(new Date(fecha));
   <p class="contador-fecha" data-fecha-escrita>{fechaEscrita}</p>
 
   <!-- Cuando la fecha pasa, la portada no puede quedar anunciando algo vencido -->
-  <p class="contador-vencido hidden" data-vencido>{textoVencido}</p>
+  <p class="contador-vencido" data-vencido>{textoVencido}</p>
 </div>
 
 <style>
@@ -83,6 +89,22 @@ const fechaEscrita = formatMasterclassDate(new Date(fecha));
   }
 
   .contador-vencido {
+    display: none;
+  }
+
+  /* Un atributo en vez de la clase .hidden: los estilos del componente le ganan
+     a esa clase por especificidad y el contador se quedaba en ceros. */
+  .contador[data-estado='vencido'] .contador-numeros,
+  .contador[data-estado='vencido'] .contador-fecha,
+  .contador[data-estado='vencido'] .contador-titulo {
+    display: none;
+  }
+
+  .contador[data-estado='vencido'] .contador-vencido {
+    display: block;
+  }
+
+  .contador-vencido {
     color: #e5b45f;
     font-size: 0.9rem;
     font-weight: 600;
@@ -95,9 +117,6 @@ const fechaEscrita = formatMasterclassDate(new Date(fecha));
 
   document.querySelectorAll<HTMLElement>('[data-contador]').forEach((caja) => {
     const fecha = new Date(caja.dataset.fecha ?? '');
-    const numeros = caja.querySelector<HTMLElement>('[data-numeros]');
-    const fechaEscrita = caja.querySelector<HTMLElement>('[data-fecha-escrita]');
-    const vencido = caja.querySelector<HTMLElement>('[data-vencido]');
     const campos = {
       d: caja.querySelector<HTMLElement>('[data-d]'),
       h: caja.querySelector<HTMLElement>('[data-h]'),
@@ -109,9 +128,11 @@ const fechaEscrita = formatMasterclassDate(new Date(fecha));
       const restante = getCountdown(fecha, new Date());
 
       if (restante.remainingMs === 0) {
-        numeros?.classList.add('hidden');
-        fechaEscrita?.classList.add('hidden');
-        vencido?.classList.remove('hidden');
+        caja.dataset.estado = 'vencido';
+        // La barra fija también anuncia la fecha: no puede seguir mostrándola
+        document.querySelectorAll('[data-barra-fecha]').forEach((barra) => {
+          barra.textContent = caja.dataset.textoVencidoCorto ?? '';
+        });
         return 0;
       }
 

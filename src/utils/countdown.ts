@@ -49,3 +49,28 @@ export function formatMasterclassDate(date: Date): string {
 
   return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${part('day')} de ${part('month')} · ${hour % 12 || 12}:${part('minute')} ${period} (hora de Colombia)`;
 }
+
+// Versión corta para la barra fija: "Lun 11 ene · 8:00 p.m. · Gratis" se escribía a mano
+export function formatFechaCorta(date: Date): string {
+  const partes = new Intl.DateTimeFormat('es-CO', {
+    timeZone: 'America/Bogota',
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(date);
+
+  const parte = (type: Intl.DateTimeFormatPartTypes) => parts(partes, type).replace('.', '');
+
+  const hora = Number(parte('hour'));
+  const periodo = hora >= 12 ? 'p.m.' : 'a.m.';
+  const dia = parte('weekday');
+
+  return `${dia.charAt(0).toUpperCase()}${dia.slice(1)} ${parte('day')} ${parte('month')} · ${hora % 12 || 12}:${parte('minute')} ${periodo}`;
+}
+
+function parts(partes: Intl.DateTimeFormatPart[], type: Intl.DateTimeFormatPartTypes): string {
+  return partes.find((p) => p.type === type)?.value ?? '';
+}

@@ -22,8 +22,24 @@ const FUERA_DE_LA_PAGINA = [
   'clase mensual',
   'clase de cada mes',
   'todos los meses',
-  'mensualmente'
+  'mensualmente',
+  'es mensual',
+  'cada mes la',
+  'próxima edición',
+  'la repetimos'
 ];
+
+// El PDF prohíbe nombrar al proveedor comercial final; "Sociedad VIP" sí se puede
+const PROVEEDORES_PROHIBIDOS = [
+  'hotmart',
+  'herbalife',
+  'omnilife',
+  'amway',
+  'zinzino',
+  'tupperware'
+];
+
+const MARCAS_DE_EJEMPLO = ['netflix', 'spotify', 'amazon prime'];
 
 function todoElTexto(valor: unknown): string {
   if (typeof valor === 'string') {
@@ -43,9 +59,11 @@ function todoElTexto(valor: unknown): string {
 
 describe('textos de la clase', () => {
   test('no usan ninguna promesa prohibida por el PDF', () => {
-    // El bloque legal se revisa aparte: existe justamente para negar esas promesas
-    const { legal, ...resto } = siteConfig.clase;
-    const texto = todoElTexto(resto);
+    // El bloque legal se revisa aparte: existe justamente para negar esas promesas.
+    // Se revisa toda la configuración, no solo clase: un texto suelto en seo también se publica.
+    const { clase, ...configSinClase } = siteConfig;
+    const { legal, ...claseSinLegal } = clase;
+    const texto = todoElTexto([claseSinLegal, configSinClase]);
 
     for (const palabra of PROHIBIDAS) {
       expect(texto).not.toContain(palabra);
@@ -59,10 +77,17 @@ describe('textos de la clase', () => {
 
     expect(avisos).toContain('no se garantizan');
     expect(avisos).toContain('no es una oferta laboral');
+
+    // Dentro del bloque legal, "garantiz" solo puede ir negado
+    for (const frase of siteConfig.clase.legal.avisos) {
+      if (frase.toLowerCase().includes('garantiz')) {
+        expect(frase.toLowerCase()).toContain('no se garantizan');
+      }
+    }
   });
 
   test('no mencionan precios ni que la clase sea mensual', () => {
-    const texto = todoElTexto(siteConfig.clase);
+    const texto = todoElTexto(siteConfig);
 
     for (const palabra of FUERA_DE_LA_PAGINA) {
       expect(texto).not.toContain(palabra);
@@ -70,16 +95,32 @@ describe('textos de la clase', () => {
   });
 
   test('mencionan Sociedad VIP pero nunca al proveedor del producto', () => {
-    const texto = todoElTexto(siteConfig.clase);
+    const texto = todoElTexto(siteConfig);
 
     expect(texto).toContain('sociedad vip');
+
+    for (const proveedor of PROVEEDORES_PROHIBIDOS) {
+      expect(texto).not.toContain(proveedor);
+    }
   });
 
-  test('avisan que Netflix, Spotify y Prime son solo ejemplos', () => {
+  test('las marcas de ejemplo solo aparecen donde hay un aviso al lado', () => {
+    const permitido = todoElTexto([siteConfig.clase.modelo, siteConfig.clase.legal]);
+    const resto = { ...siteConfig.clase };
+    delete (resto as Partial<typeof siteConfig.clase>).modelo;
+    delete (resto as Partial<typeof siteConfig.clase>).legal;
+
+    for (const marca of MARCAS_DE_EJEMPLO) {
+      expect(todoElTexto(resto)).not.toContain(marca);
+      expect(permitido).toContain(marca);
+    }
+  });
+
+  test('el aviso dice explícitamente que esas marcas no tienen relación con la clase', () => {
     const aviso = siteConfig.clase.modelo.aviso.toLowerCase();
 
     expect(aviso).toContain('ejemplo');
-    expect(aviso).toContain('no');
+    expect(aviso).toContain('no tienen');
   });
 
   test('la fecha trae offset y es válida', () => {

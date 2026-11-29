@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { formatMasterclassDate, getCountdown } from './countdown';
+import { formatFechaCorta, formatMasterclassDate, getCountdown } from './countdown';
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -82,5 +82,15 @@ describe('la clase de enero', () => {
     expect(formatMasterclassDate(new Date('2027-01-11T20:00:00-05:00'))).toBe(
       'Lunes 11 de enero · 8:00 p.m. (hora de Colombia)'
     );
+  });
+});
+
+describe('formatFechaCorta', () => {
+  test('arma la fecha corta de la barra fija a partir de la misma fecha de la clase', () => {
+    expect(formatFechaCorta(new Date('2027-01-11T20:00:00-05:00'))).toBe('Lun 11 ene · 8:00 p.m.');
+  });
+
+  test('usa a.m. en una clase de la mañana', () => {
+    expect(formatFechaCorta(new Date('2027-01-16T09:30:00-05:00'))).toBe('Sáb 16 ene · 9:30 a.m.');
   });
 });

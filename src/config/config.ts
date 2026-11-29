@@ -129,7 +129,6 @@ export interface SiteConfig {
     ui: {
       ctaPrincipal: string;
       ctaBarra: string;
-      barraFecha: string;
       formTitulo: string;
       formIntro: string;
       formLabels: {
@@ -151,6 +150,7 @@ export interface SiteConfig {
         boton: string;
       };
       contadorTitulo: string;
+      barraVencida: string;
       contadorVencido: string;
     };
   };

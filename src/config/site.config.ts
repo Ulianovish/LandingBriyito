@@ -3,7 +3,8 @@ import type { SiteConfig } from './config';
 export const siteConfig: SiteConfig = {
   // Información básica del sitio
   name: 'Mamá Que Factura',
-  description: 'Aprende a generar ingresos extras desde casa en 2026 con tiendas en línea + IA',
+  description:
+    'Clase gratuita para mamás que quieren emprender y necesitan entender el negocio antes de decidir.',
   url: 'https://mamaquefactura.com/',
   author: 'Briyito Barrero',
   authorSubtitle: 'Mamá Emprendedora',
@@ -129,7 +130,7 @@ export const siteConfig: SiteConfig = {
     hero: {
       etiqueta: 'Clase online gratuita',
       titular: 'Quieres emprender, pero no sabes por dónde empezar.',
-      subtitular: `En esta clase te explico, paso a paso y sin jerga, cómo funciona un negocio de
+      subtitular: `En esta clase te explico, paso a paso y sin lenguaje técnico, cómo funciona un negocio de
                 membresías: qué se vende, quién produce el producto y qué tendrías que hacer tú. Sin crear
                 un producto propio.`,
       confianza: ['100% gratis', 'Online y en vivo', 'El enlace te llega por WhatsApp']
@@ -230,7 +231,7 @@ export const siteConfig: SiteConfig = {
         {
           pregunta: '¿Necesito experiencia?',
           respuesta:
-            'No. La clase empieza desde cero y sin jerga. Si sabes usar WhatsApp, puedes seguirla.'
+            'No. La clase empieza desde cero y sin lenguaje técnico. Si sabes usar WhatsApp, puedes seguirla.'
         },
         {
           pregunta: '¿Tengo que crear un producto?',
@@ -275,7 +276,6 @@ export const siteConfig: SiteConfig = {
     ui: {
       ctaPrincipal: 'QUIERO MI CUPO GRATIS',
       ctaBarra: 'QUIERO MI CUPO',
-      barraFecha: 'Lun 11 ene · 8:00 p.m. · Gratis',
       formTitulo: 'Reserva tu cupo',
       formIntro: 'Te llevo al grupo de WhatsApp con el enlace de la clase.',
       formLabels: {
@@ -299,6 +299,7 @@ export const siteConfig: SiteConfig = {
         boton: 'ENTRAR AL GRUPO DE WHATSAPP'
       },
       contadorTitulo: 'La clase comienza en',
+      barraVencida: 'Próxima clase por anunciar',
       contadorVencido:
         'La próxima clase se anuncia en el grupo de WhatsApp. Déjame tus datos y te aviso.'
     }

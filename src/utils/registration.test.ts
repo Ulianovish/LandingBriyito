@@ -94,15 +94,23 @@ describe('submitRegistration', () => {
     });
   });
 
-  test('falls back to the HTTP status when the answer is not JSON, like the older masterclass webhook', async () => {
-    const plainOk = fakeFetch(new Response('Registro guardado', { status: 200 }));
-    expect(
-      await submitRegistration({ webhook: WEBHOOK, payload, fetchImpl: plainOk.impl })
-    ).toEqual({ ok: true });
+  test('treats an HTTP 200 that is not JSON as a failure, because Apps Script answers errors with an HTML page', async () => {
+    const paginaDeError = fakeFetch(
+      new Response('<!DOCTYPE html><html>Se produjo un error en el script</html>', { status: 200 })
+    );
 
-    const serverError = fakeFetch(new Response('Boom', { status: 500 }));
     expect(
-      (await submitRegistration({ webhook: WEBHOOK, payload, fetchImpl: serverError.impl })).ok
+      await submitRegistration({ webhook: WEBHOOK, payload, fetchImpl: paginaDeError.impl })
+    ).toEqual({
+      ok: false
+    });
+  });
+
+  test('treats JSON without an ok field as a failure', async () => {
+    const otraCosa = fakeFetch(new Response('{"mensaje":"hola"}', { status: 200 }));
+
+    expect(
+      (await submitRegistration({ webhook: WEBHOOK, payload, fetchImpl: otraCosa.impl })).ok
     ).toBe(false);
   });
 });

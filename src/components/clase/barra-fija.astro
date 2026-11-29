@@ -1,11 +1,13 @@
 ---
 import { siteConfig } from '~/config/site.config';
+import { formatFechaCorta } from '~/utils/countdown';
 
 const { clase } = siteConfig;
+const fechaCorta = `${formatFechaCorta(new Date(clase.fecha))} · Gratis`;
 ---
 
 <div class="barra">
-  <p class="barra-fecha">{clase.ui.barraFecha}</p>
+  <p class="barra-fecha" data-barra-fecha>{fechaCorta}</p>
   <a class="barra-cta" href="#formulario">{clase.ui.ctaBarra}</a>
 </div>
 
@@ -43,7 +45,7 @@ const { clase } = siteConfig;
     font-weight: 800;
     font-size: 0.72rem;
     letter-spacing: 0.5px;
-    padding: 0.7rem 1.1rem;
+    padding: 0.85rem 1.15rem;
   }
 
   .barra-cta:hover {
