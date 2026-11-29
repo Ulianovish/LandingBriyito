@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # Claude Code
 .claude/
+
+# Brainstorm visual (temporal)
+.superpowers/
