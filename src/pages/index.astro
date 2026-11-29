@@ -1,11 +1,427 @@
 ---
+import { Image } from 'astro:assets';
+import fotoAgenda from '~/assets/briyito-agenda.webp';
+import fotoEscritorio from '~/assets/briyito-escritorio.webp';
+import BarraFija from '~/components/clase/barra-fija.astro';
+import Faq from '~/components/clase/faq.astro';
 import Hero from '~/components/clase/hero.astro';
+import Pie from '~/components/clase/pie.astro';
+import RegistrationForm from '~/components/registration-form.astro';
 import { siteConfig } from '~/config/site.config';
 import BaseLayout from '~/layouts/base.astro';
 
-const { clase } = siteConfig;
+const { clase, links } = siteConfig;
 ---
 
 <BaseLayout title={clase.seo.title} description={clase.seo.description} theme="vip">
-  <Hero />
+  <BarraFija />
+
+  <main>
+    <Hero />
+
+    <section class="seccion seccion-angosta">
+      <h2 class="titulo">{clase.problema.titular}</h2>
+      <ul class="problema">
+        {clase.problema.puntos.map((punto) => <li>{punto}</li>)}
+      </ul>
+    </section>
+
+    <section class="seccion seccion-angosta">
+      <h2 class="titulo">{clase.modelo.titular}</h2>
+      {clase.modelo.parrafos.map((parrafo) => <p class="parrafo">{parrafo}</p>)}
+      <p class="aviso">{clase.modelo.aviso}</p>
+    </section>
+
+    <section class="seccion">
+      <h2 class="titulo">{clase.contenido.titular}</h2>
+      <div class="tarjetas">
+        {
+          clase.contenido.tarjetas.map((tarjeta, i) => (
+            <article class="tarjeta">
+              <p class="tarjeta-numero">{String(i + 1).padStart(2, '0')}</p>
+              <div>
+                <h3 class="tarjeta-titulo">{tarjeta.titulo}</h3>
+                <p class="tarjeta-texto">{tarjeta.descripcion}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="seccion seccion-quien">
+      <Image class="quien-foto" src={fotoEscritorio} alt="Briyito Barrero" loading="lazy" />
+      <div>
+        <h2 class="titulo titulo-izquierda">{clase.quienSoy.titular}</h2>
+        {clase.quienSoy.parrafos.map((parrafo) => <p class="parrafo" set:html={parrafo} />)}
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2 class="titulo">{clase.paraQuien.titular}</h2>
+      <div class="columnas">
+        <div class="columna columna-si">
+          <h3 class="columna-titulo">{clase.paraQuien.siTitulo}</h3>
+          <ul>
+            {clase.paraQuien.si.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="columna columna-no">
+          <h3 class="columna-titulo">{clase.paraQuien.noTitulo}</h3>
+          <ul>
+            {clase.paraQuien.no.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-angosta">
+      <h2 class="titulo">{clase.comoSigue.titular}</h2>
+      <ol class="pasos">
+        {
+          clase.comoSigue.pasos.map((paso, i) => (
+            <li class="paso">
+              <span class="paso-numero">{i + 1}</span>
+              <div>
+                <p class="paso-titulo">{paso.titulo}</p>
+                <p class="paso-texto">{paso.descripcion}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="nota">{clase.comoSigue.nota}</p>
+    </section>
+
+    <Faq />
+
+    <section class="seccion seccion-cierre">
+      <div class="cierre-caja">
+        <Image class="cierre-foto" src={fotoAgenda} alt="Briyito Barrero" loading="lazy" />
+        <div class="cierre-texto">
+          <h2 class="titulo titulo-izquierda">{clase.cierre.titular}</h2>
+          <p class="parrafo">{clase.cierre.subtitular}</p>
+        </div>
+        <div class="cierre-formulario">
+          <RegistrationForm
+            webhook={links.claseWebhook}
+            whatsappUrl={links.claseWhatsapp}
+            origen="clase-vip"
+            contentName="Clase Sociedad VIP - Cierre"
+            idPrefix="cierre"
+            variant="dorado"
+            labels={clase.ui.formLabels}
+            placeholders={clase.ui.placeholders}
+            errorMessage={clase.ui.errorMessage}
+            consentimiento={clase.ui.consentimiento}
+            privacidadTexto={clase.legal.privacidadTexto}
+            exito={clase.ui.exito}
+            askWhatsapp
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Pie />
 </BaseLayout>
+
+<style>
+  .seccion {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+  }
+
+  .seccion-angosta {
+    max-width: 44rem;
+  }
+
+  .titulo {
+    text-align: center;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: #f5f0f7;
+    margin-bottom: 1.5rem;
+  }
+
+  .titulo-izquierda {
+    text-align: left;
+  }
+
+  .parrafo {
+    color: #c9bed4;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  .problema {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .problema li {
+    position: relative;
+    padding-left: 1.6rem;
+    color: #c9bed4;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .problema li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: #d98ba6;
+  }
+
+  .aviso {
+    margin-top: 0.5rem;
+    border-left: 2px solid rgba(229, 180, 95, 0.5);
+    padding-left: 0.9rem;
+    color: #8c8199;
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .tarjetas {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .tarjeta {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    border: 1px solid rgba(229, 180, 95, 0.22);
+    border-radius: 1rem;
+    background: rgba(36, 26, 48, 0.6);
+    box-shadow: 0 0 0 1px rgba(229, 180, 95, 0.05);
+    padding: 1.4rem;
+    transition: border-color 200ms ease;
+  }
+
+  .tarjeta:hover {
+    border-color: rgba(229, 180, 95, 0.5);
+  }
+
+  .tarjeta-numero {
+    flex-shrink: 0;
+    color: #e5b45f;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  .tarjeta-titulo {
+    color: #e5b45f;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.45rem;
+  }
+
+  .tarjeta-texto {
+    color: #c9bed4;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .seccion-quien {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .quien-foto {
+    width: 100%;
+    max-width: 22rem;
+    margin: 0 auto;
+    border-radius: 1rem;
+    border: 1px solid rgba(229, 180, 95, 0.25);
+    object-fit: cover;
+  }
+
+  .columnas {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .columna {
+    border-radius: 1rem;
+    padding: 1.4rem;
+    border: 1px solid rgba(229, 180, 95, 0.22);
+    background: rgba(36, 26, 48, 0.6);
+  }
+
+  .columna ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .columna li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: #c9bed4;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .columna-titulo {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .columna-si {
+    border-color: rgba(229, 180, 95, 0.45);
+  }
+
+  .columna-si .columna-titulo {
+    color: #e5b45f;
+  }
+
+  .columna-si li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #e5b45f;
+    font-weight: 800;
+  }
+
+  .columna-no .columna-titulo {
+    color: #d98ba6;
+  }
+
+  .columna-no li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    color: #d98ba6;
+    font-weight: 800;
+  }
+
+  .pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .paso {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .paso-numero {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(229, 180, 95, 0.5);
+    color: #e5b45f;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .paso-titulo {
+    color: #f5f0f7;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .paso-texto {
+    color: #c9bed4;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .nota {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #e5b45f;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .seccion-cierre {
+    max-width: 52rem;
+  }
+
+  .cierre-caja {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    border: 1px solid rgba(229, 180, 95, 0.3);
+    border-radius: 1.25rem;
+    background: rgba(36, 26, 48, 0.75);
+    box-shadow:
+      0 0 0 1px rgba(229, 180, 95, 0.08),
+      0 24px 60px rgba(0, 0, 0, 0.5);
+    padding: 1.75rem;
+    overflow: hidden;
+  }
+
+  .cierre-foto {
+    width: 100%;
+    max-width: 18rem;
+    margin: 0 auto;
+    border-radius: 1rem;
+    object-fit: cover;
+  }
+
+  @media (min-width: 900px) {
+    .seccion {
+      padding: 4rem 2rem;
+    }
+
+    .titulo {
+      font-size: 2.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .tarjetas {
+      gap: 1.1rem;
+    }
+
+    .tarjeta {
+      padding: 1.6rem 1.9rem;
+    }
+
+    .seccion-quien {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 3rem;
+    }
+
+    .quien-foto {
+      max-width: none;
+    }
+
+    .columnas {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .cierre-caja {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 2.5rem;
+    }
+
+    .cierre-foto {
+      grid-row: span 2;
+      max-width: none;
+      height: 100%;
+    }
+  }
+</style>

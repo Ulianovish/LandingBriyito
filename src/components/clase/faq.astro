@@ -1,0 +1,93 @@
+---
+import { siteConfig } from '~/config/site.config';
+
+const { clase } = siteConfig;
+---
+
+<section class="seccion">
+  <h2 class="titulo">{clase.faq.titular}</h2>
+
+  <div class="lista">
+    {
+      clase.faq.items.map((item) => (
+        <details class="item">
+          <summary class="pregunta">
+            <span>{item.pregunta}</span>
+            <span class="signo">+</span>
+          </summary>
+          <p class="respuesta">{item.respuesta}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .seccion {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+  }
+
+  .titulo {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: #f5f0f7;
+    margin-bottom: 1.75rem;
+  }
+
+  .lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .item {
+    border: 1px solid rgba(229, 180, 95, 0.22);
+    border-radius: 0.9rem;
+    background: rgba(36, 26, 48, 0.6);
+    overflow: hidden;
+    transition: border-color 200ms ease;
+  }
+
+  .item[open] {
+    border-color: rgba(229, 180, 95, 0.5);
+  }
+
+  .pregunta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #f5f0f7;
+  }
+
+  .pregunta::-webkit-details-marker {
+    display: none;
+  }
+
+  .signo {
+    flex-shrink: 0;
+    color: #e5b45f;
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  .item[open] .signo {
+    transform: rotate(45deg);
+  }
+
+  .respuesta {
+    padding: 0 1.25rem 1.15rem;
+    color: #c9bed4;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+</style>
