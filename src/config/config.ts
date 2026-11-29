@@ -90,6 +90,7 @@ export interface SiteConfig {
       tarjetas: Array<{
         titulo: string;
         descripcion: string;
+        etiqueta?: string;
       }>;
     };
     quienSoy: {
@@ -127,6 +128,8 @@ export interface SiteConfig {
       privacidadTexto: string;
     };
     ui: {
+      cintaTexto: string;
+      cintaCierre: string;
       ctaPrincipal: string;
       ctaBarra: string;
       formTitulo: string;

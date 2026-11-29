@@ -82,22 +82,13 @@ a,
   }
 }
 
-html[data-theme='vip'] .tarjeta,
-html[data-theme='vip'] .contador,
-html[data-theme='vip'] .columna,
-html[data-theme='vip'] .item,
-html[data-theme='vip'] .cierre-caja,
-html[data-theme='vip'] .hero-formulario {
+html[data-theme='vip'] .tarjeta-destacada {
   position: relative;
   overflow: hidden;
 }
 
-html[data-theme='vip'] .tarjeta::after,
-html[data-theme='vip'] .contador::after,
-html[data-theme='vip'] .columna::after,
-html[data-theme='vip'] .item::after,
-html[data-theme='vip'] .cierre-caja::after,
-html[data-theme='vip'] .hero-formulario::after {
+/* Solo la cuarta tarjeta se mueve: es la que habla de la oportunidad opcional */
+html[data-theme='vip'] .tarjeta-destacada::after {
   content: '';
   position: absolute;
   top: 0;
@@ -108,31 +99,6 @@ html[data-theme='vip'] .hero-formulario::after {
   background: linear-gradient(90deg, transparent, #e5b45f 45%, #fff2d6 55%, transparent);
   box-shadow: 0 0 12px rgba(229, 180, 95, 0.75);
   animation: barrido-linea 3.6s linear infinite;
-}
-
-/* Cada tarjeta arranca en un momento distinto: si todas brillan a la vez, parpadea */
-html[data-theme='vip'] .tarjeta:nth-child(2)::after,
-html[data-theme='vip'] .columna:nth-child(2)::after,
-html[data-theme='vip'] .item:nth-child(2)::after {
-  animation-delay: 0.9s;
-}
-
-html[data-theme='vip'] .tarjeta:nth-child(3)::after,
-html[data-theme='vip'] .item:nth-child(3)::after {
-  animation-delay: 1.8s;
-}
-
-html[data-theme='vip'] .tarjeta:nth-child(4)::after,
-html[data-theme='vip'] .item:nth-child(4)::after {
-  animation-delay: 2.7s;
-}
-
-html[data-theme='vip'] .item:nth-child(5)::after {
-  animation-delay: 1.3s;
-}
-
-html[data-theme='vip'] .item:nth-child(6)::after {
-  animation-delay: 2.2s;
 }
 
 html[data-theme='vip'] .hero-cta,
@@ -166,12 +132,7 @@ html[data-theme='vip'] .barra-cta::after {
 /* El movimiento se apaga para quien pidió menos movimiento en su teléfono:
    la línea y el degradado se quedan, quietos. */
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme='vip'] .tarjeta::after,
-  html[data-theme='vip'] .contador::after,
-  html[data-theme='vip'] .columna::after,
-  html[data-theme='vip'] .item::after,
-  html[data-theme='vip'] .cierre-caja::after,
-  html[data-theme='vip'] .hero-formulario::after {
+  html[data-theme='vip'] .tarjeta-destacada::after {
     animation: none;
     transform: none;
     width: 100%;

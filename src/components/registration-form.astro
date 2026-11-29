@@ -1,4 +1,6 @@
 ---
+import { INDICATIVO_POR_DEFECTO, PAISES } from '~/utils/paises';
+
 interface Props {
   webhook: string;
   whatsappUrl: string;
@@ -52,20 +54,20 @@ const fieldId = (field: string) => `${idPrefix}-${field}`;
 // \s o \-, en el HTML final llega "[+0-9s-()]", que es una expresión inválida y deja el
 // campo sin validar. Por eso va en una constante, donde los backslashes sí sobreviven, y
 // con los paréntesis escapados: Chrome valida este atributo con la bandera v, que lo exige.
-const whatsappPattern = '[+0-9\\s\\(\\)\\-]{7,}';
+const whatsappPattern = '[0-9\\s\\(\\)\\-]{7,}';
 
 const dorado = variant === 'dorado';
 
 const labelClass = dorado
-  ? 'block font-semibold text-[#E5B45F] text-sm'
+  ? 'block font-semibold text-[#E5B45F] text-base'
   : 'gradient-text block font-medium text-sm';
 
 const inputClass = dorado
-  ? 'mt-1 block w-full rounded-xl border border-[#E5B45F]/30 bg-[#0F0B16] px-4 py-3 text-[#F5F0F7] shadow-sm placeholder:text-[#8C8199] focus:border-[#E5B45F] focus:outline-none focus:ring-1 focus:ring-[#E5B45F]'
+  ? 'mt-1 block w-full rounded-xl border border-[#E5B45F]/30 bg-[#0F0B16] px-4 py-3.5 text-base text-[#F5F0F7] shadow-sm placeholder:text-[#8C8199] focus:border-[#E5B45F] focus:outline-none focus:ring-1 focus:ring-[#E5B45F]'
   : 'mt-1 block w-full rounded-md border border-gray-600 bg-gray-900 px-3 py-2 text-white shadow-sm focus:border-purple-500 focus:outline-none focus:ring-purple-500';
 
 const buttonClass = dorado
-  ? 'cta-dorado w-full justify-center rounded-full bg-gradient-to-r from-[#E5B45F] to-[#D98BA6] px-4 py-3.5 text-center font-extrabold uppercase tracking-wide text-[#140F1C] shadow-[0_10px_30px_rgba(229,180,95,0.25)] transition-transform text-sm hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B45F] disabled:opacity-70'
+  ? 'cta-dorado w-full justify-center rounded-full bg-gradient-to-r from-[#E5B45F] to-[#D98BA6] px-4 py-3.5 text-center font-extrabold uppercase tracking-wide text-[#140F1C] shadow-[0_10px_30px_rgba(229,180,95,0.25)] transition-transform text-base hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B45F] disabled:opacity-70'
   : 'w-full justify-center rounded-full bg-gradient-to-r from-pink-500 to-purple-600 px-3.5 py-2.5 text-center font-semibold text-white shadow-sm transition-all text-sm hover:from-pink-600 hover:to-purple-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 disabled:opacity-70 sm:w-4/5';
 ---
 
@@ -109,25 +111,42 @@ const buttonClass = dorado
           <label for={fieldId('whatsapp')} class={labelClass}>
             {labels.whatsapp}
           </label>
-          <input
-            type="tel"
-            name="whatsapp"
-            id={fieldId('whatsapp')}
-            required
-            pattern={whatsappPattern}
-            autocomplete="tel"
-            class={inputClass}
-            placeholder={placeholders.whatsapp}
-          />
+          <div class="telefono">
+            <select
+              name="indicativo"
+              id={fieldId('indicativo')}
+              class={`${inputClass} telefono-pais`}
+              aria-label="País"
+            >
+              {PAISES.map((pais) => (
+                <option
+                  value={pais.indicativo}
+                  selected={pais.indicativo === INDICATIVO_POR_DEFECTO}
+                >
+                  {pais.bandera} {pais.nombre} ({pais.indicativo})
+                </option>
+              ))}
+            </select>
+            <input
+              type="tel"
+              name="whatsapp"
+              id={fieldId('whatsapp')}
+              required
+              pattern={whatsappPattern}
+              autocomplete="tel-national"
+              class={`${inputClass} telefono-numero`}
+              placeholder={placeholders.whatsapp}
+            />
+          </div>
         </div>
       )
     }
     <div class={dorado ? 'mt-6 flex flex-col gap-3' : 'mt-6 flex flex-col items-center gap-3'}>
       <button type="submit" class={buttonClass}>{labels.submit}</button>
-      <p class="hidden text-center text-red-400 text-sm" data-error role="alert"></p>
+      <p class="hidden text-center text-red-400 text-base" data-error role="alert"></p>
       {
         consentimiento && (
-          <p class="text-center leading-relaxed text-[#9C90AC] text-xs">
+          <p class="text-center leading-relaxed text-[#A99FB8] text-sm">
             {consentimiento}{' '}
             <a href="/privacidad" class="text-[#C9BED4] underline underline-offset-2">
               {privacidadTexto ?? 'Política de privacidad'}
@@ -152,6 +171,30 @@ const buttonClass = dorado
 </div>
 
 <style>
+  .telefono {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 420px) {
+    .telefono {
+      grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    }
+  }
+
+  .telefono-pais {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #e5b45f 50%),
+      linear-gradient(135deg, #e5b45f 50%, transparent 50%);
+    background-position:
+      calc(100% - 18px) calc(50% + 2px),
+      calc(100% - 13px) calc(50% + 2px);
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2.25rem;
+  }
+
   .exito {
     border: 1px solid rgba(229, 180, 95, 0.35);
     border-radius: 1rem;
@@ -162,14 +205,14 @@ const buttonClass = dorado
 
   .exito-titulo {
     font-weight: 800;
-    font-size: 1.15rem;
+    font-size: 1.4rem;
     color: #e5b45f;
     margin-bottom: 0.5rem;
   }
 
   .exito-descripcion {
     color: #c9bed4;
-    font-size: 0.9rem;
+    font-size: 1.1rem;
     line-height: 1.5;
     margin-bottom: 1.25rem;
   }
@@ -181,8 +224,8 @@ const buttonClass = dorado
     color: #140f1c;
     font-weight: 800;
     letter-spacing: 0.5px;
-    padding: 0.9rem 1.6rem;
-    font-size: 0.85rem;
+    padding: 1rem 1.7rem;
+    font-size: 1.05rem;
   }
 
   .exito-boton:hover {
@@ -191,7 +234,11 @@ const buttonClass = dorado
 </style>
 
 <script>
-  import { buildRegistrationPayload, submitRegistration } from '~/utils/registration';
+  import {
+    buildRegistrationPayload,
+    componerWhatsapp,
+    submitRegistration
+  } from '~/utils/registration';
 
   type Fbq = (...args: unknown[]) => void;
 
@@ -211,12 +258,13 @@ const buttonClass = dorado
       }
 
       const data = new FormData(form);
-      const whatsapp = data.get('whatsapp');
+      const numero = data.get('whatsapp');
+      const indicativo = String(data.get('indicativo') ?? '');
       const payload = buildRegistrationPayload(
         {
           name: String(data.get('name') ?? ''),
           email: String(data.get('email') ?? ''),
-          whatsapp: whatsapp === null ? undefined : String(whatsapp)
+          whatsapp: numero === null ? undefined : componerWhatsapp(indicativo, String(numero))
         },
         form.dataset.origen ?? 'web',
         new Date()

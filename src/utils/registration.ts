@@ -75,3 +75,18 @@ async function leerRespuesta(
     return undefined;
   }
 }
+
+// El formulario pide el país aparte, así que el número llega en dos piezas
+export function componerWhatsapp(indicativo: string, numero: string): string {
+  const soloNumero = numero.trim().replace(/\s+/g, ' ');
+
+  if (soloNumero === '') {
+    return '';
+  }
+
+  const digitos = indicativo.replace(/\D/g, '');
+  // Si la persona volvió a escribir el indicativo, con o sin +, no se repite
+  const limpio = soloNumero.replace(new RegExp('^\\+?\\s*' + digitos + '\\s*'), '').trim();
+
+  return `${indicativo} ${limpio === '' ? soloNumero : limpio}`;
+}

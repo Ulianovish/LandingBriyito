@@ -175,6 +175,7 @@ export const siteConfig: SiteConfig = {
         },
         {
           titulo: 'CÓMO SE DECIDE',
+          etiqueta: 'Oportunidad opcional',
           descripcion:
             'Al final te presento Sociedad VIP y te explico las condiciones. Decides después, con la información completa y sin presión.'
         }
@@ -274,6 +275,8 @@ export const siteConfig: SiteConfig = {
       privacidadTexto: 'Política de privacidad y tratamiento de datos'
     },
     ui: {
+      cintaTexto: 'Clase online gratuita y en vivo',
+      cintaCierre: 'Te llega el enlace por WhatsApp',
       ctaPrincipal: 'QUIERO MI CUPO GRATIS',
       ctaBarra: 'QUIERO MI CUPO',
       formTitulo: 'Reserva tu cupo',
@@ -281,13 +284,13 @@ export const siteConfig: SiteConfig = {
       formLabels: {
         name: 'Nombre',
         email: 'Correo',
-        whatsapp: 'WhatsApp (con indicativo país)',
+        whatsapp: 'Tu WhatsApp',
         submit: 'QUIERO MI CUPO GRATIS'
       },
       placeholders: {
         name: 'Tu nombre completo',
         email: 'tu@correo.com',
-        whatsapp: '+57 300 000 0000'
+        whatsapp: '300 000 0000'
       },
       consentimiento:
         'Al registrarte recibirás los detalles de la clase y, después, correos de Mamá Que Factura. Puedes salirte cuando quieras.',

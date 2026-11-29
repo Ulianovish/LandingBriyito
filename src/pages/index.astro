@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import fotoAgenda from '~/assets/briyito-agenda.webp';
 import fotoEscritorio from '~/assets/briyito-escritorio.webp';
 import BarraFija from '~/components/clase/barra-fija.astro';
+import Cinta from '~/components/clase/cinta.astro';
 import Faq from '~/components/clase/faq.astro';
 import Hero from '~/components/clase/hero.astro';
 import Pie from '~/components/clase/pie.astro';
@@ -14,6 +15,7 @@ const { clase, links } = siteConfig;
 ---
 
 <BaseLayout title={clase.seo.title} description={clase.seo.description} theme="vip">
+  <Cinta />
   <BarraFija />
 
   <main>
@@ -28,8 +30,10 @@ const { clase, links } = siteConfig;
 
     <section class="seccion seccion-angosta">
       <h2 class="titulo">{clase.modelo.titular}</h2>
-      {clase.modelo.parrafos.map((parrafo) => <p class="parrafo">{parrafo}</p>)}
-      <p class="aviso">{clase.modelo.aviso}</p>
+      <div class="panel">
+        {clase.modelo.parrafos.map((parrafo) => <p class="parrafo">{parrafo}</p>)}
+        <p class="aviso">{clase.modelo.aviso}</p>
+      </div>
     </section>
 
     <section class="seccion">
@@ -37,12 +41,15 @@ const { clase, links } = siteConfig;
       <div class="tarjetas">
         {
           clase.contenido.tarjetas.map((tarjeta, i) => (
-            <article class="tarjeta">
-              <p class="tarjeta-numero">{String(i + 1).padStart(2, '0')}</p>
-              <div>
-                <h3 class="tarjeta-titulo">{tarjeta.titulo}</h3>
-                <p class="tarjeta-texto">{tarjeta.descripcion}</p>
+            <article class={tarjeta.etiqueta ? 'tarjeta tarjeta-destacada' : 'tarjeta'}>
+              <div class="tarjeta-pildoras">
+                <span class="tarjeta-pildora">Parte {i + 1}</span>
+                {tarjeta.etiqueta && (
+                  <span class="tarjeta-pildora tarjeta-pildora-extra">{tarjeta.etiqueta}</span>
+                )}
               </div>
+              <h3 class="tarjeta-titulo">{tarjeta.titulo}</h3>
+              <p class="tarjeta-texto">{tarjeta.descripcion}</p>
             </article>
           ))
         }
@@ -61,13 +68,17 @@ const { clase, links } = siteConfig;
       <h2 class="titulo">{clase.paraQuien.titular}</h2>
       <div class="columnas">
         <div class="columna columna-si">
-          <h3 class="columna-titulo">{clase.paraQuien.siTitulo}</h3>
+          <p class="columna-etiqueta">{clase.paraQuien.siTitulo}</p>
+          <p class="columna-rotulo">Perfil</p>
+          <p class="columna-nombre">Es para ti</p>
           <ul>
             {clase.paraQuien.si.map((item) => <li>{item}</li>)}
           </ul>
         </div>
         <div class="columna columna-no">
-          <h3 class="columna-titulo">{clase.paraQuien.noTitulo}</h3>
+          <p class="columna-etiqueta">{clase.paraQuien.noTitulo}</p>
+          <p class="columna-rotulo">Perfil</p>
+          <p class="columna-nombre">No es para ti</p>
           <ul>
             {clase.paraQuien.no.map((item) => <li>{item}</li>)}
           </ul>
@@ -139,7 +150,7 @@ const { clase, links } = siteConfig;
 
   .titulo {
     text-align: center;
-    font-size: 1.75rem;
+    font-size: 2rem;
     line-height: 1.2;
     font-weight: 800;
     letter-spacing: -0.4px;
@@ -151,9 +162,21 @@ const { clase, links } = siteConfig;
     text-align: left;
   }
 
+  .panel {
+    border: 1px solid rgba(229, 180, 95, 0.22);
+    border-radius: 1.25rem;
+    background: rgba(36, 26, 48, 0.55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    padding: 1.75rem 1.5rem;
+  }
+
+  .panel .parrafo:last-of-type {
+    margin-bottom: 0;
+  }
+
   .parrafo {
     color: #c9bed4;
-    font-size: 0.98rem;
+    font-size: 1.2rem;
     line-height: 1.65;
     margin-bottom: 1rem;
   }
@@ -161,30 +184,63 @@ const { clase, links } = siteConfig;
   .problema {
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 1.1rem;
+    border: 1px solid rgba(229, 180, 95, 0.22);
+    border-radius: 1.25rem;
+    background: rgba(36, 26, 48, 0.55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    padding: 1.75rem 1.5rem;
+  }
+
+  .problema li,
+  .columna li,
+  .pasos li {
+    transition: transform 140ms ease;
+  }
+
+  /* Solo con ratón de verdad: en el celular un toque dispara el hover y se queda pegado */
+  @media (hover: hover) and (pointer: fine) {
+    .problema li:hover,
+    .columna li:hover {
+      transform: translateX(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .problema li,
+    .columna li,
+    .pasos li {
+      transition: none;
+    }
+
+    .problema li:hover,
+    .columna li:hover {
+      transform: none;
+    }
   }
 
   .problema li {
     position: relative;
-    padding-left: 1.6rem;
+    padding-left: 1.8rem;
     color: #c9bed4;
-    font-size: 0.98rem;
+    font-size: 1.2rem;
     line-height: 1.6;
   }
 
   .problema li::before {
-    content: '—';
+    content: '✓';
     position: absolute;
     left: 0;
-    color: #d98ba6;
+    color: #e5b45f;
+    font-weight: 800;
   }
 
   .aviso {
     margin-top: 0.5rem;
     border-left: 2px solid rgba(229, 180, 95, 0.5);
     padding-left: 0.9rem;
-    color: #8c8199;
-    font-size: 0.78rem;
+    color: #a99fb8;
+    font-size: 0.95rem;
     line-height: 1.55;
   }
 
@@ -195,42 +251,69 @@ const { clase, links } = siteConfig;
   }
 
   .tarjeta {
+    position: relative;
     display: flex;
-    gap: 1.1rem;
-    align-items: flex-start;
-    border: 1px solid rgba(229, 180, 95, 0.22);
-    border-radius: 1rem;
-    background: rgba(36, 26, 48, 0.6);
-    box-shadow: 0 0 0 1px rgba(229, 180, 95, 0.05);
-    padding: 1.4rem;
+    flex-direction: column;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(229, 180, 95, 0.25);
+    background-image: linear-gradient(
+      135deg,
+      rgba(229, 180, 95, 0.26) 0%,
+      rgba(217, 139, 166, 0.12) 38%,
+      rgba(36, 26, 48, 0.9) 100%
+    );
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4);
+    padding: 2rem 1.75rem 2.25rem;
     transition: border-color 200ms ease;
   }
 
   .tarjeta:hover {
-    border-color: rgba(229, 180, 95, 0.5);
+    border-color: rgba(229, 180, 95, 0.55);
   }
 
-  .tarjeta-numero {
-    flex-shrink: 0;
-    color: #e5b45f;
-    font-size: 1.5rem;
+  .tarjeta-pildoras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tarjeta-pildora {
+    border-radius: 0.5rem;
+    background: #f1e7d6;
+    color: #241a30;
+    font-size: 0.82rem;
     font-weight: 800;
-    line-height: 1;
-    opacity: 0.6;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .tarjeta-pildora-extra {
+    background: #d98ba6;
+    color: #241a30;
   }
 
   .tarjeta-titulo {
-    color: #e5b45f;
-    font-size: 0.78rem;
+    color: #f7f1e6;
+    font-size: 1.9rem;
     font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-bottom: 0.45rem;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(247, 241, 230, 0.22);
   }
 
   .tarjeta-texto {
-    color: #c9bed4;
-    font-size: 0.95rem;
+    color: #e8dfd2;
+    font-size: 1.18rem;
     line-height: 1.6;
+    padding-top: 1.25rem;
+  }
+
+  .tarjeta-destacada {
+    border-color: rgba(229, 180, 95, 0.5);
   }
 
   .seccion-quien {
@@ -253,57 +336,116 @@ const { clase, links } = siteConfig;
     gap: 1rem;
   }
 
+  .columnas {
+    margin-top: 2.5rem;
+  }
+
   .columna {
-    border-radius: 1rem;
-    padding: 1.4rem;
-    border: 1px solid rgba(229, 180, 95, 0.22);
-    background: rgba(36, 26, 48, 0.6);
+    position: relative;
+    margin-top: 1.5rem;
+    border-radius: 13rem 13rem 1.75rem 1.75rem;
+    padding: 4.5rem 2rem 2.5rem;
+    text-align: center;
+    border: 1px solid rgba(247, 241, 230, 0.35);
+    background: radial-gradient(ellipse 85% 55% at 50% 0%, rgba(229, 180, 95, 0.4), transparent 70%),
+      linear-gradient(180deg, rgba(229, 180, 95, 0.18) 0%, rgba(36, 26, 48, 0.9) 55%);
+    box-shadow:
+      0 0 60px rgba(229, 180, 95, 0.18),
+      0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .columna-no {
+    border-color: rgba(247, 241, 230, 0.22);
+    background: radial-gradient(
+        ellipse 85% 55% at 50% 0%,
+        rgba(217, 139, 166, 0.35),
+        transparent 70%
+      ),
+      linear-gradient(180deg, rgba(217, 139, 166, 0.16) 0%, rgba(36, 26, 48, 0.9) 55%);
+    box-shadow:
+      0 0 60px rgba(217, 139, 166, 0.16),
+      0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .columna-etiqueta {
+    position: absolute;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    border-radius: 0.75rem;
+    padding: 0.7rem 1.3rem;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .columna-si .columna-etiqueta {
+    background: #e5b45f;
+    color: #241a30;
+  }
+
+  .columna-no .columna-etiqueta {
+    background: #d98ba6;
+    color: #241a30;
+  }
+
+  .columna-rotulo {
+    color: rgba(247, 241, 230, 0.65);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .columna-nombre {
+    margin: 0.35rem 0 1.75rem;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #f7f1e6;
+  }
+
+  .columna-no .columna-nombre {
+    color: #f1dfe6;
   }
 
   .columna ul {
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
+    gap: 0;
+    text-align: left;
   }
 
   .columna li {
     position: relative;
-    padding-left: 1.5rem;
-    color: #c9bed4;
-    font-size: 0.92rem;
-    line-height: 1.55;
+    padding: 0.9rem 0 0.9rem 1.7rem;
+    border-top: 1px solid rgba(247, 241, 230, 0.16);
+    color: #e8dfd2;
+    font-size: 1.1rem;
+    line-height: 1.5;
   }
 
-  .columna-titulo {
-    font-weight: 800;
-    font-size: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .columna-si {
-    border-color: rgba(229, 180, 95, 0.45);
-  }
-
-  .columna-si .columna-titulo {
-    color: #e5b45f;
+  .columna li:last-child {
+    border-bottom: 1px solid rgba(247, 241, 230, 0.16);
   }
 
   .columna-si li::before {
     content: '✓';
     position: absolute;
     left: 0;
+    top: 0.9rem;
     color: #e5b45f;
     font-weight: 800;
-  }
-
-  .columna-no .columna-titulo {
-    color: #d98ba6;
   }
 
   .columna-no li::before {
     content: '✕';
     position: absolute;
     left: 0;
+    top: 0.9rem;
     color: #d98ba6;
     font-weight: 800;
   }
@@ -322,13 +464,13 @@ const { clase, links } = siteConfig;
 
   .paso-numero {
     flex-shrink: 0;
-    width: 2rem;
-    height: 2rem;
+    width: 2.3rem;
+    height: 2.3rem;
     border-radius: 999px;
     border: 1px solid rgba(229, 180, 95, 0.5);
     color: #e5b45f;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-size: 1.1rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -342,7 +484,7 @@ const { clase, links } = siteConfig;
 
   .paso-texto {
     color: #c9bed4;
-    font-size: 0.92rem;
+    font-size: 1.15rem;
     line-height: 1.55;
   }
 
@@ -350,7 +492,7 @@ const { clase, links } = siteConfig;
     margin-top: 1.5rem;
     text-align: center;
     color: #e5b45f;
-    font-size: 0.85rem;
+    font-size: 1.05rem;
     font-weight: 600;
   }
 
@@ -386,8 +528,13 @@ const { clase, links } = siteConfig;
       padding: 4rem 2rem;
     }
 
+    .panel,
+    .problema {
+      padding: 2.25rem 2.5rem;
+    }
+
     .titulo {
-      font-size: 2.1rem;
+      font-size: 2.5rem;
       margin-bottom: 2rem;
     }
 
@@ -396,7 +543,11 @@ const { clase, links } = siteConfig;
     }
 
     .tarjeta {
-      padding: 1.6rem 1.9rem;
+      padding: 2.5rem 2.75rem 2.75rem;
+    }
+
+    .tarjeta-titulo {
+      font-size: 2.2rem;
     }
 
     .seccion-quien {

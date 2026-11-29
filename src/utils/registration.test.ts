@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { buildRegistrationPayload, submitRegistration } from './registration';
+import { buildRegistrationPayload, componerWhatsapp, submitRegistration } from './registration';
 
 const WEBHOOK = 'https://script.google.com/macros/s/TEST/exec';
 
@@ -112,5 +112,24 @@ describe('submitRegistration', () => {
     expect(
       (await submitRegistration({ webhook: WEBHOOK, payload, fetchImpl: otraCosa.impl })).ok
     ).toBe(false);
+  });
+});
+
+describe('componerWhatsapp', () => {
+  test('une el indicativo del país con el número que escribió la persona', () => {
+    expect(componerWhatsapp('+57', '300 123 4567')).toBe('+57 300 123 4567');
+  });
+
+  test('no repite el indicativo cuando la persona también lo escribe', () => {
+    expect(componerWhatsapp('+57', '+57 300 123 4567')).toBe('+57 300 123 4567');
+    expect(componerWhatsapp('+52', '52 55 1234 5678')).toBe('+52 55 1234 5678');
+  });
+
+  test('quita los espacios sobrantes', () => {
+    expect(componerWhatsapp('+57', '  300   1234567 ')).toBe('+57 300 1234567');
+  });
+
+  test('devuelve cadena vacía si no hay número', () => {
+    expect(componerWhatsapp('+57', '   ')).toBe('');
   });
 });
