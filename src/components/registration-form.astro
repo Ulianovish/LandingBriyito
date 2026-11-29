@@ -17,6 +17,15 @@ interface Props {
   };
   errorMessage: string;
   askWhatsapp?: boolean;
+  variant?: 'rosa' | 'dorado';
+  idPrefix?: string;
+  consentimiento?: string;
+  privacidadTexto?: string;
+  exito?: {
+    titulo: string;
+    descripcion: string;
+    boton: string;
+  };
 }
 
 const {
@@ -27,85 +36,159 @@ const {
   labels,
   placeholders,
   errorMessage,
-  askWhatsapp = false
+  askWhatsapp = false,
+  variant = 'rosa',
+  idPrefix = origen,
+  consentimiento,
+  privacidadTexto,
+  exito
 } = Astro.props;
 
-const fieldId = (field: string) => `${origen}-${field}`;
+// Dos formularios pueden convivir en la misma página, así que los identificadores
+// salen de idPrefix y no del origen, que es el mismo en los dos.
+const fieldId = (field: string) => `${idPrefix}-${field}`;
+
 // El compilador de Astro se come los backslashes de los atributos: si aquí se escribe
 // \s o \-, en el HTML final llega "[+0-9s-()]", que es una expresión inválida y deja el
 // campo sin validar. Por eso va en una constante, donde los backslashes sí sobreviven, y
 // con los paréntesis escapados: Chrome valida este atributo con la bandera v, que lo exige.
 const whatsappPattern = '[+0-9\\s\\(\\)\\-]{7,}';
-const inputClass =
-  'mt-1 block w-full rounded-md border border-gray-600 bg-gray-900 px-3 py-2 text-white shadow-sm focus:border-purple-500 focus:outline-none focus:ring-purple-500';
+
+const dorado = variant === 'dorado';
+
+const labelClass = dorado
+  ? 'block font-semibold text-[#E5B45F] text-sm'
+  : 'gradient-text block font-medium text-sm';
+
+const inputClass = dorado
+  ? 'mt-1 block w-full rounded-xl border border-[#E5B45F]/30 bg-[#0F0B16] px-4 py-3 text-[#F5F0F7] shadow-sm placeholder:text-[#6F6480] focus:border-[#E5B45F] focus:outline-none focus:ring-1 focus:ring-[#E5B45F]'
+  : 'mt-1 block w-full rounded-md border border-gray-600 bg-gray-900 px-3 py-2 text-white shadow-sm focus:border-purple-500 focus:outline-none focus:ring-purple-500';
+
+const buttonClass = dorado
+  ? 'w-full justify-center rounded-full bg-gradient-to-r from-[#E5B45F] to-[#D98BA6] px-4 py-3.5 text-center font-extrabold uppercase tracking-wide text-[#140F1C] shadow-[0_10px_30px_rgba(229,180,95,0.25)] transition-transform text-sm hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B45F] disabled:opacity-70'
+  : 'w-full justify-center rounded-full bg-gradient-to-r from-pink-500 to-purple-600 px-3.5 py-2.5 text-center font-semibold text-white shadow-sm transition-all text-sm hover:from-pink-600 hover:to-purple-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 disabled:opacity-70 sm:w-4/5';
 ---
 
-<form
-  class="space-y-4"
-  data-registration-form
-  data-webhook={webhook}
-  data-whatsapp={whatsappUrl}
-  data-origen={origen}
-  data-content-name={contentName}
-  data-error-message={errorMessage}
->
-  <div>
-    <label for={fieldId('name')} class="gradient-text block font-medium text-sm"
-      >{labels.name}</label
-    >
-    <input
-      type="text"
-      name="name"
-      id={fieldId('name')}
-      required
-      autocomplete="name"
-      class={inputClass}
-      placeholder={placeholders.name}
-    />
+<div class="registro" data-registro>
+  <form
+    class="space-y-4"
+    data-registration-form
+    data-webhook={webhook}
+    data-whatsapp={whatsappUrl}
+    data-origen={origen}
+    data-content-name={contentName}
+    data-error-message={errorMessage}
+  >
+    <div>
+      <label for={fieldId('name')} class={labelClass}>{labels.name}</label>
+      <input
+        type="text"
+        name="name"
+        id={fieldId('name')}
+        required
+        autocomplete="name"
+        class={inputClass}
+        placeholder={placeholders.name}
+      />
+    </div>
+    <div>
+      <label for={fieldId('email')} class={labelClass}>{labels.email}</label>
+      <input
+        type="email"
+        name="email"
+        id={fieldId('email')}
+        required
+        autocomplete="email"
+        class={inputClass}
+        placeholder={placeholders.email}
+      />
+    </div>
+    {
+      askWhatsapp && (
+        <div>
+          <label for={fieldId('whatsapp')} class={labelClass}>
+            {labels.whatsapp}
+          </label>
+          <input
+            type="tel"
+            name="whatsapp"
+            id={fieldId('whatsapp')}
+            required
+            pattern={whatsappPattern}
+            autocomplete="tel"
+            class={inputClass}
+            placeholder={placeholders.whatsapp}
+          />
+        </div>
+      )
+    }
+    <div class={dorado ? 'mt-6 flex flex-col gap-3' : 'mt-6 flex flex-col items-center gap-3'}>
+      <button type="submit" class={buttonClass}>{labels.submit}</button>
+      <p class="hidden text-center text-red-400 text-sm" data-error role="alert"></p>
+      {
+        consentimiento && (
+          <p class="text-center leading-relaxed text-[#9C90AC] text-xs">
+            {consentimiento}{' '}
+            <a href="/privacidad" class="text-[#C9BED4] underline underline-offset-2">
+              {privacidadTexto ?? 'Política de privacidad'}
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </form>
+
+  <!-- Confirmación: el navegador del celular suele bloquear la ventana que se abre
+       después de esperar al servidor, así que el enlace al grupo queda siempre visible. -->
+  <div class="exito hidden" data-exito>
+    <p class="exito-titulo">{exito?.titulo ?? '¡Listo! Ya quedaste registrada'}</p>
+    <p class="exito-descripcion">
+      {exito?.descripcion ?? 'Ahora entra al grupo de WhatsApp para recibir toda la información.'}
+    </p>
+    <a class="exito-boton" href={whatsappUrl} target="_blank" rel="noopener">
+      {exito?.boton ?? 'ENTRAR AL GRUPO DE WHATSAPP'}
+    </a>
   </div>
-  <div>
-    <label for={fieldId('email')} class="gradient-text block font-medium text-sm"
-      >{labels.email}</label
-    >
-    <input
-      type="email"
-      name="email"
-      id={fieldId('email')}
-      required
-      autocomplete="email"
-      class={inputClass}
-      placeholder={placeholders.email}
-    />
-  </div>
-  {
-    askWhatsapp && (
-      <div>
-        <label for={fieldId('whatsapp')} class="gradient-text block font-medium text-sm">
-          {labels.whatsapp}
-        </label>
-        <input
-          type="tel"
-          name="whatsapp"
-          id={fieldId('whatsapp')}
-          required
-          pattern={whatsappPattern}
-          autocomplete="tel"
-          class={inputClass}
-          placeholder={placeholders.whatsapp}
-        />
-      </div>
-    )
+</div>
+
+<style>
+  .exito {
+    border: 1px solid rgba(229, 180, 95, 0.35);
+    border-radius: 1rem;
+    background: rgba(229, 180, 95, 0.08);
+    padding: 1.5rem;
+    text-align: center;
   }
-  <div class="mt-6 flex flex-col items-center gap-3">
-    <button
-      type="submit"
-      class="w-full justify-center rounded-full bg-gradient-to-r from-pink-500 to-purple-600 px-3.5 py-2.5 text-center font-semibold text-white shadow-sm transition-all text-sm hover:from-pink-600 hover:to-purple-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 disabled:opacity-70 sm:w-4/5"
-    >
-      {labels.submit}
-    </button>
-    <p class="hidden text-center text-red-400 text-sm" data-error role="alert"></p>
-  </div>
-</form>
+
+  .exito-titulo {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #e5b45f;
+    margin-bottom: 0.5rem;
+  }
+
+  .exito-descripcion {
+    color: #c9bed4;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+
+  .exito-boton {
+    display: inline-block;
+    border-radius: 999px;
+    background-image: linear-gradient(to right, #e5b45f, #d98ba6);
+    color: #140f1c;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 0.9rem 1.6rem;
+    font-size: 0.85rem;
+  }
+
+  .exito-boton:hover {
+    color: #140f1c;
+  }
+</style>
 
 <script>
   import { buildRegistrationPayload, submitRegistration } from '~/utils/registration';
@@ -115,6 +198,7 @@ const inputClass =
   document.querySelectorAll<HTMLFormElement>('form[data-registration-form]').forEach((form) => {
     const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const errorBox = form.querySelector<HTMLElement>('[data-error]');
+    const bloqueExito = form.closest('[data-registro]')?.querySelector<HTMLElement>('[data-exito]');
     const submitLabel = submitButton?.innerHTML ?? '';
 
     form.addEventListener('submit', async (event) => {
@@ -166,6 +250,11 @@ const inputClass =
         fbq('track', 'Lead', { content_name: contentName, currency: 'COP', value: 0 });
         fbq('track', 'CompleteRegistration', { content_name: contentName, status: 'completed' });
       }
+
+      // Primero la confirmación visible, después el intento de abrir el grupo:
+      // si el navegador bloquea la ventana, la persona todavía tiene el botón.
+      form.classList.add('hidden');
+      bloqueExito?.classList.remove('hidden');
 
       window.open(form.dataset.whatsapp ?? '', '_blank');
       form.reset();
