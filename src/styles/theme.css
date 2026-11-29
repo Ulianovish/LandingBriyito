@@ -27,3 +27,13 @@
   --color-background-offset: #241a30;
   --color-border: rgb(229 180 95 / 25%);
 }
+
+[data-theme='cacao'] {
+  --color-primary: #d9a441;
+  --color-secondary: #c98f2e;
+  --color-text: #f6efe6;
+  --color-text-offset: #d9cfc2;
+  --color-background: #1b1410;
+  --color-background-offset: #2c211a;
+  --color-border: rgb(217 164 65 / 25%);
+}
