@@ -32,7 +32,7 @@
 
 ---
 
-## Tarea 1: Textos, fecha y enlaces en la configuración
+## Task 1: Textos, fecha y enlaces en la configuración
 
 **Files:**
 - Modify: `src/config/config.ts` (añadir el tipo `clase` y `links.claseWhatsapp`, `links.claseWebhook`)
@@ -111,7 +111,7 @@ git add src/config/ && git commit -m "feat(clase): textos, fecha y enlaces de la
 
 ---
 
-## Tarea 2: El formulario, con variante dorada y bloque de confirmación
+## Task 2: El formulario, con variante dorada y bloque de confirmación
 
 **Files:**
 - Modify: `src/components/registration-form.astro`
@@ -146,7 +146,7 @@ git add src/components/registration-form.astro && git commit -m "feat(formulario
 
 ---
 
-## Tarea 3: Tema ciruela, encabezado y contador
+## Task 3: Tema ciruela, encabezado y contador
 
 **Files:**
 - Modify: `src/styles/theme.css` (bloque `[data-theme="vip"]`)
@@ -194,7 +194,7 @@ git commit -m "feat(clase): tema ciruela, contador con estado vencido y encabeza
 
 ---
 
-## Tarea 4: El resto de la página
+## Task 4: El resto de la página
 
 **Files:**
 - Create: `src/components/clase/barra-fija.astro`, `faq.astro`, `pie.astro`
@@ -220,7 +220,7 @@ git add src/components/clase/ src/pages/index.astro && git commit -m "feat(clase
 
 ---
 
-## Tarea 5: Política de privacidad, textos para compartir e imagen
+## Task 5: Política de privacidad, textos para compartir e imagen
 
 **Files:**
 - Create: `src/pages/privacidad.astro`
@@ -250,7 +250,7 @@ git commit -m "feat: política de privacidad e imagen para compartir"
 
 ---
 
-## Tarea 6: Limpieza y verificación final
+## Task 6: Limpieza y verificación final
 
 **Files:**
 - Delete: `src/components/splash.astro`, `classes.astro`, `about.astro`, `target-audience.astro`, `testimonials.astro`, `faq.astro`, `call-to-action.astro`, `modal.astro`, `countdown.astro`, `intro.astro`, `profile-card.astro`, `starfield.astro` (los que ya no importe ninguna página)

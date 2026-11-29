@@ -54,14 +54,16 @@ export async function submitRegistration({
     body: JSON.stringify(payload)
   });
 
-  // Apps Script responde 200 incluso cuando falla, así que hay que mirar el cuerpo.
+  // Apps Script responde 200 incluso cuando falla, y cuando el script se rompe o la
+  // implementación no está abierta a todos devuelve una página HTML de error. Por eso
+  // solo cuenta como registro guardado una respuesta JSON que diga ok: true.
   const body = await leerRespuesta(response);
 
-  if (body && typeof body.ok === 'boolean') {
-    return body.ok ? { ok: true } : { ok: false, error: body.error };
+  if (!body || typeof body.ok !== 'boolean') {
+    return { ok: false };
   }
 
-  return { ok: response.ok };
+  return body.ok ? { ok: true } : { ok: false, error: body.error };
 }
 
 async function leerRespuesta(
@@ -70,7 +72,21 @@ async function leerRespuesta(
   try {
     return JSON.parse(await response.text());
   } catch {
-    // El webhook antiguo de la masterclass no responde JSON.
     return undefined;
   }
+}
+
+// El formulario pide el país aparte, así que el número llega en dos piezas
+export function componerWhatsapp(indicativo: string, numero: string): string {
+  const soloNumero = numero.trim().replace(/\s+/g, ' ');
+
+  if (soloNumero === '') {
+    return '';
+  }
+
+  const digitos = indicativo.replace(/\D/g, '');
+  // Si la persona volvió a escribir el indicativo, con o sin +, no se repite
+  const limpio = soloNumero.replace(new RegExp('^\\+?\\s*' + digitos + '\\s*'), '').trim();
+
+  return `${indicativo} ${limpio === '' ? soloNumero : limpio}`;
 }

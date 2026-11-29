@@ -1,0 +1,157 @@
+---
+import { formatMasterclassDate } from '~/utils/countdown';
+
+interface Props {
+  fecha: string;
+  titulo: string;
+  textoVencido: string;
+  textoVencidoCorto?: string;
+}
+
+const {
+  fecha,
+  titulo,
+  textoVencido,
+  textoVencidoCorto = 'Próxima clase por anunciar'
+} = Astro.props;
+const fechaEscrita = formatMasterclassDate(new Date(fecha));
+---
+
+<div class="contador" data-contador data-fecha={fecha} data-texto-vencido-corto={textoVencidoCorto}>
+  <p class="contador-titulo">{titulo}</p>
+
+  <div class="contador-numeros" data-numeros>
+    <span><b data-d>00</b>Días</span>
+    <span><b data-h>00</b>Horas</span>
+    <span><b data-m>00</b>Min</span>
+    <span><b data-s>00</b>Seg</span>
+  </div>
+
+  <p class="contador-fecha" data-fecha-escrita>{fechaEscrita}</p>
+
+  <!-- Cuando la fecha pasa, la portada no puede quedar anunciando algo vencido -->
+  <p class="contador-vencido" data-vencido>{textoVencido}</p>
+</div>
+
+<style>
+  .contador {
+    border: 1px solid rgba(229, 180, 95, 0.3);
+    border-radius: 1rem;
+    background: rgba(36, 26, 48, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow:
+      0 0 0 1px rgba(229, 180, 95, 0.08),
+      0 18px 45px rgba(0, 0, 0, 0.45);
+    padding: 1.1rem 1.35rem;
+    text-align: center;
+  }
+
+  .contador-titulo {
+    color: #e5b45f;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+
+  .contador-numeros {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .contador-numeros span {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #9c90ac;
+  }
+
+  .contador-numeros b {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #f5f0f7;
+  }
+
+  .contador-fecha {
+    margin-top: 0.85rem;
+    color: #c9bed4;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .contador-vencido {
+    display: none;
+  }
+
+  /* Un atributo en vez de la clase .hidden: los estilos del componente le ganan
+     a esa clase por especificidad y el contador se quedaba en ceros. */
+  .contador[data-estado='vencido'] .contador-numeros,
+  .contador[data-estado='vencido'] .contador-fecha,
+  .contador[data-estado='vencido'] .contador-titulo {
+    display: none;
+  }
+
+  .contador[data-estado='vencido'] .contador-vencido {
+    display: block;
+  }
+
+  .contador-vencido {
+    color: #e5b45f;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+</style>
+
+<script>
+  import { getCountdown } from '~/utils/countdown';
+
+  document.querySelectorAll<HTMLElement>('[data-contador]').forEach((caja) => {
+    const fecha = new Date(caja.dataset.fecha ?? '');
+    const campos = {
+      d: caja.querySelector<HTMLElement>('[data-d]'),
+      h: caja.querySelector<HTMLElement>('[data-h]'),
+      m: caja.querySelector<HTMLElement>('[data-m]'),
+      s: caja.querySelector<HTMLElement>('[data-s]')
+    };
+
+    function pintar() {
+      const restante = getCountdown(fecha, new Date());
+
+      if (restante.remainingMs === 0) {
+        caja.dataset.estado = 'vencido';
+        // La barra fija también anuncia la fecha: no puede seguir mostrándola
+        document.querySelectorAll('[data-barra-fecha]').forEach((barra) => {
+          barra.textContent = caja.dataset.textoVencidoCorto ?? '';
+        });
+        return 0;
+      }
+
+      if (campos.d) campos.d.textContent = restante.days;
+      if (campos.h) campos.h.textContent = restante.hours;
+      if (campos.m) campos.m.textContent = restante.minutes;
+      if (campos.s) campos.s.textContent = restante.seconds;
+
+      return restante.remainingMs;
+    }
+
+    if (pintar() === 0) {
+      return;
+    }
+
+    const intervalo = setInterval(() => {
+      if (pintar() === 0) {
+        clearInterval(intervalo);
+      }
+    }, 1000);
+  });
+</script>

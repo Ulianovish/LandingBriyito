@@ -1,0 +1,153 @@
+---
+import { siteConfig } from '~/config/site.config';
+import BaseLayout from '~/layouts/base.astro';
+
+const correo = 'suscripcionesbrity3@gmail.com';
+const actualizado = 'noviembre de 2026';
+---
+
+<BaseLayout
+  title={`Política de privacidad | ${siteConfig.name}`}
+  description="Cómo se recogen, se usan y se protegen los datos que dejas en mamaquefactura.com."
+  theme="vip"
+>
+  <main class="pagina">
+    <p class="volver"><a href="/">← Volver al inicio</a></p>
+
+    <h1 class="titulo">Política de privacidad y tratamiento de datos</h1>
+    <p class="actualizado">Última actualización: {actualizado}</p>
+
+    <h2>Quién es responsable de tus datos</h2>
+    <p>
+      {siteConfig.author}, responsable de {siteConfig.name}. Para cualquier asunto relacionado con
+      tus datos puedes escribir a <a href={`mailto:${correo}`}>{correo}</a>.
+    </p>
+
+    <h2>Qué datos recogemos</h2>
+    <p>
+      Solo los que escribes tú en el formulario de registro: <strong>nombre</strong>,
+      <strong>correo electrónico</strong> y <strong>número de WhatsApp</strong>. Junto con ellos se
+      guarda la fecha del registro y desde qué página lo hiciste.
+    </p>
+    <p>
+      La página usa el píxel de Meta, que registra visitas y registros de forma anónima para medir
+      los anuncios. No recogemos datos de salud, finanzas, ni ningún otro dato sensible.
+    </p>
+
+    <h2>Para qué los usamos</h2>
+    <ul>
+      <li>Enviarte la información, los recordatorios y el enlace de la clase.</li>
+      <li>Agregarte al grupo de WhatsApp al que te inscribes.</li>
+      <li>Enviarte después correos con contenidos y novedades de {siteConfig.name}.</li>
+      <li>Medir cuántas personas se registran, para saber si los anuncios funcionan.</li>
+    </ul>
+    <p>No vendemos ni cedemos tus datos a terceros para que te hagan publicidad.</p>
+
+    <h2>Dónde se guardan</h2>
+    <p>
+      En una hoja de cálculo de Google Sheets a la que solo tiene acceso {siteConfig.author}. El
+      envío del formulario viaja directamente desde tu navegador hasta ese servicio de Google.
+    </p>
+
+    <h2>Cuánto tiempo los conservamos</h2>
+    <p>
+      Mientras sigas interesada en recibir información, y hasta dos años después de tu último
+      contacto. Si pides que los borremos, los eliminamos antes.
+    </p>
+
+    <h2>Tus derechos</h2>
+    <p>
+      Según la Ley 1581 de 2012 de Colombia, puedes pedir en cualquier momento conocer, actualizar o
+      rectificar tus datos, pedir prueba de que autorizaste su uso, revocar esa autorización o pedir
+      que se eliminen. Para hacerlo, escribe a <a href={`mailto:${correo}`}>{correo}</a> desde el mismo
+      correo con el que te registraste, y te respondemos dentro de los plazos de ley.
+    </p>
+    <p>
+      Cada correo que te enviemos incluye además un enlace para darte de baja con un clic, sin tener
+      que escribirnos.
+    </p>
+
+    <h2>Cambios</h2>
+    <p>
+      Si cambiamos esta política, actualizaremos la fecha de arriba y publicaremos la nueva versión
+      en esta misma dirección.
+    </p>
+  </main>
+</BaseLayout>
+
+<style>
+  .pagina {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  .volver {
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+  }
+
+  .volver a {
+    color: #e5b45f;
+  }
+
+  .titulo {
+    font-size: 2.1rem;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #f5f0f7;
+  }
+
+  .actualizado {
+    margin-top: 0.5rem;
+    color: #a99fb8;
+    font-size: 0.98rem;
+  }
+
+  .pagina :global(h2) {
+    margin: 2rem 0 0.75rem;
+    color: #e5b45f;
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .pagina :global(p) {
+    color: #c9bed4;
+    font-size: 1.18rem;
+    line-height: 1.65;
+    margin-bottom: 0.9rem;
+  }
+
+  .pagina :global(ul) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .pagina :global(li) {
+    position: relative;
+    padding-left: 1.4rem;
+    color: #c9bed4;
+    font-size: 1.18rem;
+    line-height: 1.6;
+  }
+
+  .pagina :global(li)::before {
+    content: '·';
+    position: absolute;
+    left: 0.3rem;
+    color: #e5b45f;
+    font-weight: 800;
+  }
+
+  .pagina :global(a) {
+    color: #e5b45f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pagina :global(strong) {
+    color: #f5f0f7;
+  }
+</style>

@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import foto from '~/assets/briyito-ventana.webp';
+import { siteConfig } from '~/config/site.config';
+import Countdown from './countdown.astro';
+
+const { clase } = siteConfig;
+---
+
+<section class="hero">
+  <Image class="hero-foto" src={foto} alt="Briyito Barrero" loading="eager" />
+  <div class="hero-velo"></div>
+
+  <div class="hero-contenido">
+    <div class="hero-texto">
+      <p class="hero-etiqueta">{clase.hero.etiqueta}</p>
+      <h1 class="hero-titular">{clase.hero.titular}</h1>
+      <p class="hero-subtitular">{clase.hero.subtitular}</p>
+
+      <div class="hero-contador">
+        <Countdown
+          fecha={clase.fecha}
+          titulo={clase.ui.contadorTitulo}
+          textoVencido={clase.ui.contadorVencido}
+          textoVencidoCorto={clase.ui.barraVencida}
+        />
+      </div>
+
+      <a class="hero-cta" href="#formulario">{clase.ui.ctaPrincipal}</a>
+
+      <ul class="hero-confianza">
+        {clase.hero.confianza.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    /* Espacio para la cinta fija de arriba */
+    padding: 3.75rem 1.25rem 3rem;
+  }
+
+  .hero-foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    z-index: 0;
+  }
+
+  .hero-velo {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 15, 28, 0.5) 0%,
+        rgba(20, 15, 28, 0.92) 46%,
+        #140f1c 100%
+      ),
+      radial-gradient(ellipse at top right, rgba(229, 180, 95, 0.2), transparent 60%);
+  }
+
+  .hero-contenido {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto;
+    max-width: 1140px;
+  }
+
+  .hero-texto {
+    max-width: 34rem;
+  }
+
+  .hero-etiqueta {
+    display: inline-block;
+    border: 1px solid rgba(229, 180, 95, 0.45);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    color: #e5b45f;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero-titular {
+    margin: 0.85rem 0 0.7rem;
+    font-size: 2.3rem;
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #f5f0f7;
+    text-shadow: 0 2px 20px rgba(20, 15, 28, 0.6);
+  }
+
+  .hero-subtitular {
+    color: #c9bed4;
+    font-size: 1.15rem;
+    line-height: 1.55;
+  }
+
+  .hero-contador {
+    margin-top: 1.25rem;
+    max-width: 24rem;
+  }
+
+  .hero-cta {
+    display: block;
+    margin-top: 1rem;
+    max-width: 24rem;
+    border-radius: 999px;
+    background-image: linear-gradient(to right, #e5b45f, #d98ba6);
+    color: #140f1c;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.6px;
+    text-align: center;
+    padding: 1.1rem 1.25rem;
+    box-shadow: 0 12px 34px rgba(229, 180, 95, 0.3);
+    transition: transform 150ms ease;
+  }
+
+  .hero-cta:hover {
+    color: #140f1c;
+    transform: scale(1.02);
+  }
+
+  .hero-confianza {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 1rem;
+    color: #e5b45f;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .hero-confianza li {
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  .hero-confianza li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      padding: 8rem 2rem 5.5rem;
+    }
+
+    .hero-foto {
+      left: auto;
+      right: 0;
+      width: 54%;
+      object-position: center 12%;
+    }
+
+    .hero-velo {
+      background: linear-gradient(
+          90deg,
+          #140f1c 46%,
+          rgba(20, 15, 28, 0.7) 58%,
+          rgba(20, 15, 28, 0.12) 76%,
+          rgba(20, 15, 28, 0) 100%
+        ),
+        linear-gradient(180deg, transparent 65%, #140f1c 100%),
+        radial-gradient(ellipse at top right, rgba(229, 180, 95, 0.18), transparent 60%);
+    }
+
+    /* Dos columnas de verdad: el texto no puede crecer hasta la foto */
+    .hero-contenido {
+      display: grid;
+      grid-template-columns: minmax(0, 44%) 1fr;
+      align-items: center;
+    }
+
+    .hero-texto {
+      max-width: none;
+      padding-right: 2.5rem;
+    }
+
+    .hero-titular {
+      font-size: 2.5rem;
+      margin: 1.1rem 0 0.9rem;
+    }
+
+    .hero-subtitular {
+      font-size: 1.1rem;
+    }
+
+    .hero-confianza {
+      margin-top: 1.4rem;
+      font-size: 1rem;
+    }
+  }
+
+  @media (min-width: 1250px) {
+    .hero-titular {
+      font-size: 3rem;
+    }
+
+    .hero-subtitular {
+      font-size: 1.18rem;
+    }
+  }
+</style>

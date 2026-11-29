@@ -1,35 +1,579 @@
 ---
-import About from '~/components/about.astro';
-import Classes from '~/components/classes.astro';
-import Faq from '~/components/faq.astro';
-import Modal from '~/components/modal.astro';
-import Splash from '~/components/splash.astro';
-import TargetAudience from '~/components/target-audience.astro';
-import Testimonials from '~/components/testimonials.astro';
+import { Image } from 'astro:assets';
+import fotoAgenda from '~/assets/briyito-agenda.webp';
+import fotoEscritorio from '~/assets/briyito-escritorio.webp';
+import BarraFija from '~/components/clase/barra-fija.astro';
+import Cinta from '~/components/clase/cinta.astro';
+import Faq from '~/components/clase/faq.astro';
+import Hero from '~/components/clase/hero.astro';
+import Pie from '~/components/clase/pie.astro';
+import RegistrationForm from '~/components/registration-form.astro';
 import { siteConfig } from '~/config/site.config';
 import BaseLayout from '~/layouts/base.astro';
 
-const description = 'Aprende El Increíble Método Mamá Que Factura';
+const { clase, links } = siteConfig;
 ---
 
-<BaseLayout title="Mamá Que Factura" description={description} ogTitle="Mama Que Factura">
-  <!-- <Starfield /> -->
-  <Splash />
-  <!-- <Intro /> -->
-  <Classes />
-  <TargetAudience />
-  <Testimonials />
-  <Faq />
-  <About />
+<BaseLayout title={clase.seo.title} description={clase.seo.description} theme="vip">
+  <Cinta />
+  <BarraFija />
 
-  <p class="relative z-10 pb-12 text-center">
-    <a
-      href="/circulo-de-crecimiento"
-      class="font-semibold text-pink-600 underline underline-offset-4 transition text-sm hover:text-pink-700"
-    >
-      {siteConfig.circle.ui.landingLink}
-    </a>
-  </p>
+  <main>
+    <Hero />
 
-  <Modal />
+    <section class="seccion seccion-angosta">
+      <h2 class="titulo">{clase.problema.titular}</h2>
+      <ul class="problema">
+        {clase.problema.puntos.map((punto) => <li>{punto}</li>)}
+      </ul>
+    </section>
+
+    <section class="seccion seccion-angosta">
+      <h2 class="titulo">{clase.modelo.titular}</h2>
+      <div class="panel">
+        {clase.modelo.parrafos.map((parrafo) => <p class="parrafo">{parrafo}</p>)}
+        <p class="aviso">{clase.modelo.aviso}</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2 class="titulo">{clase.contenido.titular}</h2>
+      <div class="tarjetas">
+        {
+          clase.contenido.tarjetas.map((tarjeta, i) => (
+            <article class={tarjeta.etiqueta ? 'tarjeta tarjeta-destacada' : 'tarjeta'}>
+              <div class="tarjeta-pildoras">
+                <span class="tarjeta-pildora">Parte {i + 1}</span>
+                {tarjeta.etiqueta && (
+                  <span class="tarjeta-pildora tarjeta-pildora-extra">{tarjeta.etiqueta}</span>
+                )}
+              </div>
+              <h3 class="tarjeta-titulo">{tarjeta.titulo}</h3>
+              <p class="tarjeta-texto">{tarjeta.descripcion}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="seccion seccion-quien">
+      <Image class="quien-foto" src={fotoEscritorio} alt="Briyito Barrero" loading="lazy" />
+      <div>
+        <h2 class="titulo titulo-izquierda">{clase.quienSoy.titular}</h2>
+        {clase.quienSoy.parrafos.map((parrafo) => <p class="parrafo" set:html={parrafo} />)}
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2 class="titulo">{clase.paraQuien.titular}</h2>
+      <div class="columnas">
+        <div class="columna columna-si">
+          <p class="columna-etiqueta">{clase.paraQuien.siTitulo}</p>
+          <p class="columna-rotulo">Perfil</p>
+          <p class="columna-nombre">Es para ti</p>
+          <ul>
+            {clase.paraQuien.si.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="columna columna-no">
+          <p class="columna-etiqueta">{clase.paraQuien.noTitulo}</p>
+          <p class="columna-rotulo">Perfil</p>
+          <p class="columna-nombre">No es para ti</p>
+          <ul>
+            {clase.paraQuien.no.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-angosta">
+      <h2 class="titulo">{clase.comoSigue.titular}</h2>
+      <ol class="pasos">
+        {
+          clase.comoSigue.pasos.map((paso, i) => (
+            <li class="paso">
+              <span class="paso-numero">{i + 1}</span>
+              <div>
+                <p class="paso-titulo">{paso.titulo}</p>
+                <p class="paso-texto">{paso.descripcion}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="nota">{clase.comoSigue.nota}</p>
+    </section>
+
+    <Faq />
+
+    <section class="seccion seccion-cierre" id="formulario">
+      <div class="cierre-caja">
+        <Image class="cierre-foto" src={fotoAgenda} alt="Briyito Barrero" loading="lazy" />
+        <div class="cierre-texto">
+          <h2 class="titulo titulo-izquierda">{clase.cierre.titular}</h2>
+          <p class="parrafo">{clase.cierre.subtitular}</p>
+        </div>
+        <div class="cierre-formulario">
+          <RegistrationForm
+            webhook={links.claseWebhook}
+            whatsappUrl={links.claseWhatsapp}
+            origen="clase-vip"
+            contentName="Clase Sociedad VIP - Cierre"
+            idPrefix="cierre"
+            variant="dorado"
+            labels={clase.ui.formLabels}
+            placeholders={clase.ui.placeholders}
+            errorMessage={clase.ui.errorMessage}
+            consentimiento={clase.ui.consentimiento}
+            privacidadTexto={clase.legal.privacidadTexto}
+            exito={clase.ui.exito}
+            askWhatsapp
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Pie />
 </BaseLayout>
+
+<style>
+  .seccion {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+  }
+
+  .seccion-angosta {
+    max-width: 44rem;
+  }
+
+  .titulo {
+    text-align: center;
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: #f5f0f7;
+    margin-bottom: 1.5rem;
+  }
+
+  .titulo-izquierda {
+    text-align: left;
+  }
+
+  .panel {
+    border: 1px solid rgba(229, 180, 95, 0.22);
+    border-radius: 1.25rem;
+    background: rgba(36, 26, 48, 0.55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    padding: 1.75rem 1.5rem;
+  }
+
+  .panel .parrafo:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .parrafo {
+    color: #c9bed4;
+    font-size: 1.2rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  .problema {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    border: 1px solid rgba(229, 180, 95, 0.22);
+    border-radius: 1.25rem;
+    background: rgba(36, 26, 48, 0.55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    padding: 1.75rem 1.5rem;
+  }
+
+  .problema li,
+  .columna li,
+  .pasos li {
+    transition: transform 140ms ease;
+  }
+
+  /* Solo con ratón de verdad: en el celular un toque dispara el hover y se queda pegado */
+  @media (hover: hover) and (pointer: fine) {
+    .problema li:hover,
+    .columna li:hover {
+      transform: translateX(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .problema li,
+    .columna li,
+    .pasos li {
+      transition: none;
+    }
+
+    .problema li:hover,
+    .columna li:hover {
+      transform: none;
+    }
+  }
+
+  .problema li {
+    position: relative;
+    padding-left: 1.8rem;
+    color: #c9bed4;
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .problema li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #e5b45f;
+    font-weight: 800;
+  }
+
+  .aviso {
+    margin-top: 0.5rem;
+    border-left: 2px solid rgba(229, 180, 95, 0.5);
+    padding-left: 0.9rem;
+    color: #a99fb8;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .tarjetas {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(229, 180, 95, 0.25);
+    background-image: linear-gradient(
+      135deg,
+      rgba(229, 180, 95, 0.26) 0%,
+      rgba(217, 139, 166, 0.12) 38%,
+      rgba(36, 26, 48, 0.9) 100%
+    );
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4);
+    padding: 2rem 1.75rem 2.25rem;
+    transition: border-color 200ms ease;
+  }
+
+  .tarjeta:hover {
+    border-color: rgba(229, 180, 95, 0.55);
+  }
+
+  .tarjeta-pildoras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tarjeta-pildora {
+    border-radius: 0.5rem;
+    background: #f1e7d6;
+    color: #241a30;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .tarjeta-pildora-extra {
+    background: #d98ba6;
+    color: #241a30;
+  }
+
+  .tarjeta-titulo {
+    color: #f7f1e6;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(247, 241, 230, 0.22);
+  }
+
+  .tarjeta-texto {
+    color: #e8dfd2;
+    font-size: 1.18rem;
+    line-height: 1.6;
+    padding-top: 1.25rem;
+  }
+
+  .tarjeta-destacada {
+    border-color: rgba(229, 180, 95, 0.5);
+  }
+
+  .seccion-quien {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .quien-foto {
+    width: 100%;
+    max-width: 22rem;
+    margin: 0 auto;
+    border-radius: 1rem;
+    border: 1px solid rgba(229, 180, 95, 0.25);
+    object-fit: cover;
+  }
+
+  .columnas {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .columnas {
+    margin-top: 2.5rem;
+  }
+
+  .columna {
+    position: relative;
+    margin-top: 1.5rem;
+    border-radius: 13rem 13rem 1.75rem 1.75rem;
+    padding: 4.5rem 2rem 2.5rem;
+    text-align: center;
+    border: 1px solid rgba(247, 241, 230, 0.35);
+    background: radial-gradient(ellipse 85% 55% at 50% 0%, rgba(229, 180, 95, 0.4), transparent 70%),
+      linear-gradient(180deg, rgba(229, 180, 95, 0.18) 0%, rgba(36, 26, 48, 0.9) 55%);
+    box-shadow:
+      0 0 60px rgba(229, 180, 95, 0.18),
+      0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .columna-no {
+    border-color: rgba(247, 241, 230, 0.22);
+    background: radial-gradient(
+        ellipse 85% 55% at 50% 0%,
+        rgba(217, 139, 166, 0.35),
+        transparent 70%
+      ),
+      linear-gradient(180deg, rgba(217, 139, 166, 0.16) 0%, rgba(36, 26, 48, 0.9) 55%);
+    box-shadow:
+      0 0 60px rgba(217, 139, 166, 0.16),
+      0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .columna-etiqueta {
+    position: absolute;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    border-radius: 0.75rem;
+    padding: 0.7rem 1.3rem;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .columna-si .columna-etiqueta {
+    background: #e5b45f;
+    color: #241a30;
+  }
+
+  .columna-no .columna-etiqueta {
+    background: #d98ba6;
+    color: #241a30;
+  }
+
+  .columna-rotulo {
+    color: rgba(247, 241, 230, 0.65);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .columna-nombre {
+    margin: 0.35rem 0 1.75rem;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #f7f1e6;
+  }
+
+  .columna-no .columna-nombre {
+    color: #f1dfe6;
+  }
+
+  .columna ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    text-align: left;
+  }
+
+  .columna li {
+    position: relative;
+    padding: 0.9rem 0 0.9rem 1.7rem;
+    border-top: 1px solid rgba(247, 241, 230, 0.16);
+    color: #e8dfd2;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  .columna li:last-child {
+    border-bottom: 1px solid rgba(247, 241, 230, 0.16);
+  }
+
+  .columna-si li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0.9rem;
+    color: #e5b45f;
+    font-weight: 800;
+  }
+
+  .columna-no li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    top: 0.9rem;
+    color: #d98ba6;
+    font-weight: 800;
+  }
+
+  .pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .paso {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .paso-numero {
+    flex-shrink: 0;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 999px;
+    border: 1px solid rgba(229, 180, 95, 0.5);
+    color: #e5b45f;
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .paso-titulo {
+    color: #f5f0f7;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .paso-texto {
+    color: #c9bed4;
+    font-size: 1.15rem;
+    line-height: 1.55;
+  }
+
+  .nota {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #e5b45f;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .seccion-cierre {
+    max-width: 52rem;
+    scroll-margin-top: 4.5rem;
+  }
+
+  .cierre-caja {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    border: 1px solid rgba(229, 180, 95, 0.3);
+    border-radius: 1.25rem;
+    background: rgba(36, 26, 48, 0.75);
+    box-shadow:
+      0 0 0 1px rgba(229, 180, 95, 0.08),
+      0 24px 60px rgba(0, 0, 0, 0.5);
+    padding: 1.75rem;
+    overflow: hidden;
+  }
+
+  .cierre-foto {
+    width: 100%;
+    max-width: 18rem;
+    margin: 0 auto;
+    border-radius: 1rem;
+    object-fit: cover;
+  }
+
+  @media (min-width: 900px) {
+    .seccion {
+      padding: 4rem 2rem;
+    }
+
+    .panel,
+    .problema {
+      padding: 2.25rem 2.5rem;
+    }
+
+    .titulo {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .tarjetas {
+      gap: 1.1rem;
+    }
+
+    .tarjeta {
+      padding: 2.5rem 2.75rem 2.75rem;
+    }
+
+    .tarjeta-titulo {
+      font-size: 2.2rem;
+    }
+
+    .seccion-quien {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 3rem;
+    }
+
+    .quien-foto {
+      max-width: none;
+    }
+
+    .columnas {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .cierre-caja {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 2.5rem;
+    }
+
+    .cierre-foto {
+      grid-row: span 2;
+      max-width: none;
+      height: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+import { siteConfig } from '~/config/site.config';
+
+const { clase } = siteConfig;
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="pie-contenido">
+    <p class="pie-marca">{siteConfig.name}</p>
+
+    <ul class="pie-avisos">
+      {clase.legal.avisos.map((aviso) => <li>{aviso}</li>)}
+    </ul>
+
+    <p class="pie-enlaces">
+      <a href="/privacidad">{clase.legal.privacidadTexto}</a>
+    </p>
+
+    <p class="pie-copy">© {anio} {siteConfig.author}</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    border-top: 1px solid rgba(229, 180, 95, 0.18);
+    padding: 2.5rem 1.25rem 6rem;
+  }
+
+  .pie-contenido {
+    max-width: 48rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .pie-marca {
+    color: #e5b45f;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.98rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pie-avisos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: #a99fb8;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .pie-enlaces {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .pie-enlaces a {
+    display: inline-block;
+    padding: 0.6rem 0;
+    color: #c9bed4;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .pie-copy {
+    margin-top: 1.25rem;
+    color: #a99fb8;
+    font-size: 0.88rem;
+  }
+
+  @media (min-width: 900px) {
+    .pie {
+      padding-bottom: 3rem;
+    }
+  }
+</style>

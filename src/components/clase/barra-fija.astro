@@ -1,0 +1,71 @@
+---
+import { siteConfig } from '~/config/site.config';
+import { formatFechaCorta } from '~/utils/countdown';
+
+const { clase } = siteConfig;
+const fechaCorta = `${formatFechaCorta(new Date(clase.fecha))} · Gratis`;
+---
+
+<div class="barra">
+  <p class="barra-fecha" data-barra-fecha>{fechaCorta}</p>
+  <a class="barra-cta" href="#formulario">{clase.ui.ctaBarra}</a>
+</div>
+
+<style>
+  .barra {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    background: rgba(20, 15, 28, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(229, 180, 95, 0.3);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .barra-fecha {
+    color: #c9bed4;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .barra-cta {
+    flex-shrink: 0;
+    border-radius: 999px;
+    background-image: linear-gradient(to right, #e5b45f, #d98ba6);
+    color: #140f1c;
+    font-weight: 800;
+    font-size: 0.88rem;
+    letter-spacing: 0.5px;
+    padding: 0.85rem 1.15rem;
+  }
+
+  .barra-cta:hover {
+    color: #140f1c;
+  }
+
+  @media (min-width: 900px) {
+    .barra {
+      /* Debajo de la cinta en movimiento */
+      top: 2.1rem;
+      bottom: auto;
+      justify-content: center;
+      gap: 1.5rem;
+      border-top: 0;
+      border-bottom: 1px solid rgba(229, 180, 95, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .barra-fecha {
+      font-size: 1rem;
+    }
+  }
+</style>

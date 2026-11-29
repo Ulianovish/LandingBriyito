@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { buildRegistrationPayload, submitRegistration } from './registration';
+import { buildRegistrationPayload, componerWhatsapp, submitRegistration } from './registration';
 
 const WEBHOOK = 'https://script.google.com/macros/s/TEST/exec';
 
@@ -94,15 +94,42 @@ describe('submitRegistration', () => {
     });
   });
 
-  test('falls back to the HTTP status when the answer is not JSON, like the older masterclass webhook', async () => {
-    const plainOk = fakeFetch(new Response('Registro guardado', { status: 200 }));
-    expect(
-      await submitRegistration({ webhook: WEBHOOK, payload, fetchImpl: plainOk.impl })
-    ).toEqual({ ok: true });
+  test('treats an HTTP 200 that is not JSON as a failure, because Apps Script answers errors with an HTML page', async () => {
+    const paginaDeError = fakeFetch(
+      new Response('<!DOCTYPE html><html>Se produjo un error en el script</html>', { status: 200 })
+    );
 
-    const serverError = fakeFetch(new Response('Boom', { status: 500 }));
     expect(
-      (await submitRegistration({ webhook: WEBHOOK, payload, fetchImpl: serverError.impl })).ok
+      await submitRegistration({ webhook: WEBHOOK, payload, fetchImpl: paginaDeError.impl })
+    ).toEqual({
+      ok: false
+    });
+  });
+
+  test('treats JSON without an ok field as a failure', async () => {
+    const otraCosa = fakeFetch(new Response('{"mensaje":"hola"}', { status: 200 }));
+
+    expect(
+      (await submitRegistration({ webhook: WEBHOOK, payload, fetchImpl: otraCosa.impl })).ok
     ).toBe(false);
+  });
+});
+
+describe('componerWhatsapp', () => {
+  test('une el indicativo del país con el número que escribió la persona', () => {
+    expect(componerWhatsapp('+57', '300 123 4567')).toBe('+57 300 123 4567');
+  });
+
+  test('no repite el indicativo cuando la persona también lo escribe', () => {
+    expect(componerWhatsapp('+57', '+57 300 123 4567')).toBe('+57 300 123 4567');
+    expect(componerWhatsapp('+52', '52 55 1234 5678')).toBe('+52 55 1234 5678');
+  });
+
+  test('quita los espacios sobrantes', () => {
+    expect(componerWhatsapp('+57', '  300   1234567 ')).toBe('+57 300 1234567');
+  });
+
+  test('devuelve cadena vacía si no hay número', () => {
+    expect(componerWhatsapp('+57', '   ')).toBe('');
   });
 });

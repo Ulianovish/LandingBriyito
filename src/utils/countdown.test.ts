@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { siteConfig } from '../config/site.config';
-import { formatMasterclassDate, getCountdown } from './countdown';
+import { formatFechaCorta, formatMasterclassDate, getCountdown } from './countdown';
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -36,13 +35,6 @@ describe('getCountdown', () => {
   });
 });
 
-describe('siteConfig.dates.masterclass', () => {
-  test('includes a UTC offset so every visitor counts down to the same instant', () => {
-    expect(siteConfig.dates.masterclass).toMatch(/(Z|[+-]\d{2}:\d{2})$/);
-    expect(Number.isNaN(new Date(siteConfig.dates.masterclass).getTime())).toBe(false);
-  });
-});
-
 describe('formatMasterclassDate', () => {
   test('writes the evening start date in Colombia time', () => {
     expect(formatMasterclassDate(new Date('2026-10-01T20:00:00-05:00'))).toBe(
@@ -67,5 +59,38 @@ describe('formatMasterclassDate', () => {
     expect(formatMasterclassDate(new Date('2026-10-02T01:00:00Z'))).toBe(
       'Jueves 1 de octubre · 8:00 p.m. (hora de Colombia)'
     );
+  });
+});
+
+describe('la clase de enero', () => {
+  test('una clase que ya pasó no deja números en el contador', () => {
+    const clase = new Date('2027-01-11T20:00:00-05:00');
+    const alDiaSiguiente = new Date('2027-01-12T09:00:00-05:00');
+
+    const restante = getCountdown(clase, alDiaSiguiente);
+
+    expect(restante.remainingMs).toBe(0);
+    expect([restante.days, restante.hours, restante.minutes, restante.seconds]).toEqual([
+      '00',
+      '00',
+      '00',
+      '00'
+    ]);
+  });
+
+  test('la fecha escrita de la clase sale en hora de Colombia', () => {
+    expect(formatMasterclassDate(new Date('2027-01-11T20:00:00-05:00'))).toBe(
+      'Lunes 11 de enero · 8:00 p.m. (hora de Colombia)'
+    );
+  });
+});
+
+describe('formatFechaCorta', () => {
+  test('arma la fecha corta de la barra fija a partir de la misma fecha de la clase', () => {
+    expect(formatFechaCorta(new Date('2027-01-11T20:00:00-05:00'))).toBe('Lun 11 ene · 8:00 p.m.');
+  });
+
+  test('usa a.m. en una clase de la mañana', () => {
+    expect(formatFechaCorta(new Date('2027-01-16T09:30:00-05:00'))).toBe('Sáb 16 ene · 9:30 a.m.');
   });
 });
