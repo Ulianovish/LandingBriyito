@@ -184,7 +184,7 @@ export const siteConfig: SiteConfig = {
     quienSoy: {
       titular: 'Quién te lo va a explicar',
       parrafos: [
-        `Soy <strong>Briyito Barrero</strong>. Ingeniera, gerente de proyectos enfocada en finanzas,
+        `Soy <strong>Briyito Barrero</strong>. Ingeniera, gerente de proyectos de marketing,
                  coach de mamás y, sobre todo, mamá de dos hijas.`,
         `Detrás de Mamá Que Factura y del Círculo de Crecimiento estoy yo, explicando las cosas como me
                  habría gustado que me las explicaran: despacio, completas y sin venderte humo.`

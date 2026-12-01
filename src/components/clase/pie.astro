@@ -18,6 +18,10 @@ const anio = new Date().getFullYear();
     </p>
 
     <p class="pie-copy">© {anio} {siteConfig.author}</p>
+
+    <p class="pie-credito">
+      Página hecha por <a href="https://www.hasugue.com" target="_blank" rel="noopener">www.Hasugue.com</a>
+    </p>
   </div>
 </footer>
 
@@ -68,6 +72,18 @@ const anio = new Date().getFullYear();
     margin-top: 1.25rem;
     color: #a99fb8;
     font-size: 0.88rem;
+  }
+
+  .pie-credito {
+    margin-top: 0.6rem;
+    color: #8d85a0;
+    font-size: 0.82rem;
+  }
+
+  .pie-credito a {
+    color: #c9bed4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   @media (min-width: 900px) {
